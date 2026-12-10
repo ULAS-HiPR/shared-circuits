@@ -1,0 +1,56 @@
+# Shared circuits
+
+Fajita, the e-regs and Salsa need a lot of the same circuits. Each one in this repo is drawn once as a KiCad 10 schematic snippet (a sub-sheet). Seán reviews it, then every board copies it into its own schematic. Each owner still draws the rest of their board and lays it out.
+
+Who has which circuit, and the parts proposed for it, are on the Notion page: [Shared circuits](https://app.notion.com/p/432cc5f72fe2819b8ab5d18231ae90b5).
+
+## The circuits
+
+| Folder | Circuit |
+|---|---|
+| [01-mcu](circuits/01-mcu) | The STM32 and what it needs to run |
+| [02-power-in](circuits/02-power-in) | Power in from Churro's 6S |
+| [03-3v3](circuits/03-3v3) | 6S to 3.3 V for the logic |
+| [04-servo-rail](circuits/04-servo-rail) | 6S to about 7 V for the servos |
+| [05-can](circuits/05-can) | CAN transceiver, protection and connector |
+| [06-pt](circuits/06-pt) | Reading a pressure transducer |
+| [07-tc](circuits/07-tc) | Reading a thermocouple |
+| [08-servo-angle](circuits/08-servo-angle) | Reading a servo's angle sensor |
+| [09-test-points](circuits/09-test-points) | Test points, so every board is probed the same way |
+
+## What goes in a folder
+
+```
+06-pt/
+  README.md       what it does, its connections, what changes per board, parts and why
+  pt.kicad_sch    the snippet
+  lib/
+    pt.kicad_sym  symbols you imported (SnapMagic etc.)
+    pt.pretty/    footprints
+    3d/           STEP models
+```
+
+- Draw it in KiCad 10.
+- Start from the datasheet's reference circuit, and link that datasheet in the README.
+- One snippet is one channel. Fajita places the PT snippet three times, an e-reg twice.
+- Everything that connects to the rest of the board is a hierarchical label. List them in the README.
+- Anything that changes from board to board (a resistor that sets a range, a current limit) gets a note on the sheet starting `PER BOARD:`, and a line in the README. Everything else stays fixed.
+- Use symbols from KiCad's own libraries or from this folder's `lib/`. Name the folder's libraries `hipr-<name>`, e.g. `hipr-pt`, so footprints resolve the same way on every board.
+
+## Submitting one
+
+1. Make a branch named after the folder, e.g. `06-pt`.
+2. Draw the snippet, fill in its README and push.
+3. Open a pull request. Seán reviews it there, we fix it together, and it merges.
+
+main only holds reviewed snippets.
+
+## Using one on your board
+
+Copy the folder into your board's repo and note the commit you copied it from in your board's README. To pick up a fix, copy it again.
+
+In your schematic, draw a hierarchical sheet and point its file at the copied `.kicad_sch`, once per channel. Add the folder's `lib/` to your project's symbol and footprint library tables under the same `hipr-<name>` nickname.
+
+Copy rather than link: KiCad 10 writes each project's reference designators into the sheet file itself (see the `instances` blocks in Burrito's `05-can.kicad_sch`). So a sheet shared between projects changes every time a board is annotated.
+
+Don't fix a snippet inside your board. Fix it here by pull request, then copy it again.
