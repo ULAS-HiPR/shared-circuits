@@ -4,7 +4,7 @@ Reads one servo's angle sensor. One snippet is one channel. Used on: [which boar
 
 ## Starting points
 
-- The sensor depends on which servos are chosen (see [04-servo-rail](../04-servo-rail)).
+- The sensor depends on which servos are chosen. The servos run straight off the 2S pack (D-14Dec.5).
 
 ## Connections
 

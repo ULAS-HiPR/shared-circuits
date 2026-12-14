@@ -6,7 +6,7 @@ The CAN transceiver, its protection and its connector. Used on Fajita, the e-reg
 
 Proposed in D-1Dec.4, not decided yet.
 
-- TCAN3413DRBR. It survives ±58 V on the bus, so it survives a CAN wire chafed onto the 6S.
+- TCAN3413DRBR. It survives ±58 V on the bus, so it survives a CAN wire chafed onto the 2S actuator pack.
 - An ESD part, and 120 Ω at each end of a link.
 - Harwin Gecko-SL connector: pin 1 CAN H, 2 CAN L, 3 reference, 4–6 unused.
 - A footprint for a series part in the reference line.
@@ -39,4 +39,4 @@ On the real harness, for each link:
 - Frames arrive at the set rate.
 - A node that's pulled out reads as safe.
 - The bus recovers from bus-off.
-- CAN H shorted to the 6S for 10 s survives.
+- CAN H shorted to the 2S actuator pack for 10 s survives.

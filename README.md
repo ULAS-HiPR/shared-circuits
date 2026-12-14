@@ -9,14 +9,26 @@ Who has which circuit, and the parts proposed for it, are on the Notion page: [S
 | Folder | Circuit |
 |---|---|
 | [01-mcu](circuits/01-mcu) | The STM32 and what it needs to run |
-| [02-power-in](circuits/02-power-in) | Power in from Churro's 6S |
-| [03-3v3](circuits/03-3v3) | 6S to 3.3 V for the logic |
-| [04-servo-rail](circuits/04-servo-rail) | 6S to about 7 V for the servos |
+| [02-power-in](circuits/02-power-in) | Power in from the 2S actuator pack |
+| [03-3v3](circuits/03-3v3) | 2S to 3.3 V for the logic |
 | [05-can](circuits/05-can) | CAN transceiver, protection and connector |
 | [06-pt](circuits/06-pt) | Reading a pressure transducer |
 | [07-tc](circuits/07-tc) | Reading a thermocouple |
 | [08-servo-angle](circuits/08-servo-angle) | Reading a servo's angle sensor |
 | [09-test-points](circuits/09-test-points) | Test points, so every board is probed the same way |
+
+There is no 04: the servo rail was deleted on 14 December (D-14Dec.5).
+
+## Power since 14 December
+
+From Ogma2's decisions D-14Dec.5 and D-14Dec.10, unless marked.
+
+- Every pack is 2S: avionics, actuator and the CATS Vega's (D-14Dec.5). No 6S anywhere.
+- Provisional sizes, from the 14 Dec 2S pass, not the decision text: Molicel P45B cells, AV 2S1P, actuator 2S2P, CATS Vega 2S1P.
+- The servos run straight off the 2S pack, 6.0–8.4 V at the servo, with no converter at the load (D-14Dec.5).
+- PROP (to Fajita) and ACT (to Salsa, through Salsa's key) each leave the 2S actuator pack through their own fuse at the pack, in the harness. They don't pass through Churro, and nothing on Churro switches them (D-14Dec.10).
+- Fajita and Salsa each judge their own servo supply on the board and report one state, "servo supply OK", in their CAN health message. No voltage or current value goes on CAN (Seán, 14 Dec; not yet in Ogma2's decisions).
+- Salsa's two RCS solenoids need a coil that runs at 6–8.4 V, or a boost on Salsa (D-14Dec.5).
 
 ## What goes in a folder
 
