@@ -2,6 +2,8 @@
 
 Reads one pressure transducer. One snippet is one channel: Fajita places it three times, an e-reg twice.
 
+> **16 December, proposed, not decided:** the 6S feed is gone (D-14Dec.5). The PT5502 needs 8–32 V, so it can't run from the 2S pack (6.0–8.4 V). The proposal is a 0.5–4.5 V ratiometric PT on a 5 V sensor rail, bucked down from the 2S pack, which never drops below 6.0 V. It waits on James's ranges, count, fitting and output. Serafina's 4–20 mA draft below is kept as it was until she decides.
+
 ## Starting points
 
 - Get the transducer part from propulsion before choosing the front end.
