@@ -1310,7 +1310,7 @@
 		(uuid "ba65e9c5-a97d-48f7-b5ee-b17f2b604d92")
 	)
 	(hierarchical_label "SPI_MOSI"
-		(shape output)
+		(shape input)
 		(at 166.37 102.87 0)
 		(effects
 			(font
