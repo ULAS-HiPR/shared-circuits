@@ -1,7 +1,7 @@
 # 07 · TC
 
 Reads one thermocouple. One snippet is one channel.
-Used on: Fajita (about 4 channels), [other boards and how many channels each: to be filled in]
+Used on: Fajita, 2 channels for now (James, 22 Dec: "2 Type K/T RS thermocouples for now. If we don't need them you can just remove but I think we will").
 
 ## Starting points
 
@@ -10,6 +10,7 @@ Used on: Fajita (about 4 channels), [other boards and how many channels each: to
 - Chip: MAX31856, which reads any common thermocouple type. The type is a register setting in firmware, so the same circuit works for K or T.
 - Circuit: the datasheet's Figure 8 reference circuit, with the optional 10 nF capacitors to ground fitted.
 - Datasheet: https://www.analog.com/media/en/technical-documentation/data-sheets/MAX31856.pdf
+- Reading rate: about 10 readings a second. In continuous mode with the 50 Hz filter, each reading takes 98 ms typ, 110 ms max; the first one, or a one-shot reading, 169 ms typ, 185 ms max. Averaging adds 20 ms per extra sample (40 ms on the first). Fine for temperatures, but don't plan a fast control loop around it.
 - The connector is not in this snippet. Each board puts it on its own main sheet and groups its sensor wires its own way. Use a contact count that can't mate with the 6-contact CAN connector.
 
 ## Connections
@@ -52,5 +53,5 @@ FAULT and DRDY are not brought out. Firmware reads the fault and data-ready stat
 4. Probe in ice water reads about 0 °C; in boiling water, about 100 °C.
 5. Unplug the thermocouple: the open-circuit fault bit sets.
 6. Repeat test 4 with the chip set to type T and a type T probe, if we have one.
-7. Touch TC_P to 8.4 V through R1 from a current-limited bench supply. The chip survives and its over-voltage fault bit sets. Measure the current I and check R1's power, I² × 100 Ω, stays under 0.1 W (expected: under 40 mW).
+7. Set a bench supply to 8.4 V, current-limited below 20 mA. Touch it to `TC_P`, then to `TC_N`, a few seconds each. `TC_N` is the harder case: the chip's BIAS pin sits straight on it, with no resistor in between (rated ±45 V and ±20 mA). Each time the chip survives and its over-voltage fault bit sets. On `TC_P`, measure the current I and check R1's power, I² × 100 Ω, stays under 0.1 W (expected: under 40 mW).
 8. With several channels on one SPI bus, each chip answers only to its own chip select.
