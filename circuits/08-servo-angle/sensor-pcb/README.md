@@ -24,11 +24,11 @@ No ESD chip at this end, on purpose: the board is rarely touched and cheap to re
 
 |Pin|Net|
 |-|-|
-|2|`SNS\\\_3V3`|
+|2|`SNS_3V3`|
 |3|`GND`|
-|4|`SNS\\\_DATA`|
-|9|`SNS\\\_CLK`|
-|10|`SNS\\\_CSN`|
+|4|`SNS_DATA`|
+|9|`SNS_CLK`|
+|10|`SNS_CSN`|
 |1, 5, 6, 7, 8, 11, 12|Not connected|
 
 Looking into the plug on the board, with the pins at the bottom: contact 1 is top right, 1-6 run right to left, and 7 is directly under 1 (Harwin C12515, A1.1). Use the same pinout on the e-reg board, so the cable is wired straight through, pin 2 to pin 2.
@@ -65,11 +65,11 @@ J1 is through-hole, so it's soldered separately from the reflow parts, like the 
 |-|-|-|-|
 |S1|**Before power.** Measure resistance from J1 pin 2 to pin 3, and check pin 1 of J1 against the cable|Every board|No short; the cable is wired straight through|
 |S2|**Function.** Connect it to the e-reg end and run T1 from the main README. Measure the supply current|Every board|T1 passes; 10-20 mA|
-|S3|**8.4 V fault.** With the board powered, put 8.4 V (bench supply, 50 mA limit) on each signal wire, 1 min each|One spare board|`SNS\\\_3V3` stays below 3.6 V; T1 passes afterwards|
+|S3|**8.4 V fault.** With the board powered, put 8.4 V (bench supply, 50 mA limit) on each signal wire, 1 min each|One spare board|`SNS_3V3` stays below 3.6 V; T1 passes afterwards|
 
 Vibration (T4) and static (T5) are tested with the whole assembly: see the main README.
 
 ## Files
 
-`servo-angle-sensor.kicad\\\_pro` opens the project. The chip's symbol and J1's footprint are in `lib/`. J1's holes are from Harwin drawing DRG-02921 and its numbering from C12515: before ordering, hold a real part against a 1:1 print.
+`servo-angle-sensor.kicad_pro` opens the project. The chip's symbol and J1's footprint are in `lib/`. J1's holes are from Harwin drawing DRG-02921 and its numbering from C12515: before ordering, hold a real part against a 1:1 print.
 
