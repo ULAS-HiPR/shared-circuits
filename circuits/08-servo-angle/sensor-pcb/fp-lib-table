@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "hipr-angle-sensor")(type "KiCad")(uri "${KIPRJMOD}/lib/hipr-angle-sensor.pretty")(options "")(descr "Gecko-SL 2x6 horizontal"))
+)
