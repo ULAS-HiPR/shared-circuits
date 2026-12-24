@@ -5,7 +5,7 @@
 	(uuid "619aec54-8733-4c48-962c-0825889412b8")
 	(paper "A4")
 	(lib_symbols
-		(symbol "Connector_Generic:Conn_02x03_Top_Bottom"
+		(symbol "Connector_Generic:Conn_02x05_Top_Bottom"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -16,7 +16,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J"
-				(at 1.27 5.08 0)
+				(at 1.27 7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -25,8 +25,8 @@
 					)
 				)
 			)
-			(property "Value" "Conn_02x03_Top_Bottom"
-				(at 1.27 -5.08 0)
+			(property "Value" "Conn_02x05_Top_Bottom"
+				(at 1.27 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -57,7 +57,7 @@
 					)
 				)
 			)
-			(property "Description" "Generic connector, double row, 02x03, top/bottom pin numbering scheme (row 1: 1...pins_per_row, row2: pins_per_row+1 ... num_pins), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "Generic connector, double row, 02x05, top/bottom pin numbering scheme (row 1: 1...pins_per_row, row2: pins_per_row+1 ... num_pins), script generated (kicad-library-utils/schlib/autogen/connector/)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -90,16 +90,27 @@
 					)
 				)
 			)
-			(symbol "Conn_02x03_Top_Bottom_1_1"
+			(symbol "Conn_02x05_Top_Bottom_1_1"
 				(rectangle
-					(start -1.27 3.81)
-					(end 3.81 -3.81)
+					(start -1.27 6.35)
+					(end 3.81 -6.35)
 					(stroke
 						(width 0.254)
 						(type default)
 					)
 					(fill
 						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 5.207)
+					(end 0 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
 					)
 				)
 				(rectangle
@@ -127,6 +138,28 @@
 				(rectangle
 					(start -1.27 -2.413)
 					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 5.207)
+					(end 2.54 4.953)
 					(stroke
 						(width 0.1524)
 						(type default)
@@ -168,8 +201,19 @@
 						(type none)
 					)
 				)
+				(rectangle
+					(start 3.81 -4.953)
+					(end 2.54 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
 				(pin passive line
-					(at -5.08 2.54 0)
+					(at -5.08 5.08 0)
 					(length 3.81)
 					(name "Pin_1"
 						(effects
@@ -187,7 +231,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 0 0)
+					(at -5.08 2.54 0)
 					(length 3.81)
 					(name "Pin_2"
 						(effects
@@ -205,7 +249,7 @@
 					)
 				)
 				(pin passive line
-					(at -5.08 -2.54 0)
+					(at -5.08 0 0)
 					(length 3.81)
 					(name "Pin_3"
 						(effects
@@ -223,7 +267,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 2.54 180)
+					(at -5.08 -2.54 0)
 					(length 3.81)
 					(name "Pin_4"
 						(effects
@@ -241,7 +285,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 0 180)
+					(at -5.08 -5.08 0)
 					(length 3.81)
 					(name "Pin_5"
 						(effects
@@ -259,7 +303,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 -2.54 180)
+					(at 7.62 5.08 180)
 					(length 3.81)
 					(name "Pin_6"
 						(effects
@@ -269,6 +313,78 @@
 						)
 					)
 					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 2.54 180)
+					(length 3.81)
+					(name "Pin_7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 0 180)
+					(length 3.81)
+					(name "Pin_8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -2.54 180)
+					(length 3.81)
+					(name "Pin_9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -5.08 180)
+					(length 3.81)
+					(name "Pin_10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -943,6 +1059,50 @@
 		)
 		(uuid "8bec0a8a-6aed-41a7-973a-456937c07252")
 	)
+	(text "PER BOARD: VALVE_OPEN_N / VALVE_CLOSED_N to FT GPIO pins with interrupts; no internal pull-ups."
+		(exclude_from_sim no)
+		(at 25.4 162.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c4e14dbc-7a80-517a-aa9a-bed2c278b172")
+	)
+	(text "PER BOARD: silkscreen each J1 with its valve's name. Gecko 2x5 is reserved for valve position on Fajita."
+		(exclude_from_sim no)
+		(at 25.4 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d28fd449-a583-5372-be22-221198496cd8")
+	)
+	(text "PER BOARD: +V2S = the board's 2S actuator feed (PROP on Fajita, ACT on Salsa), taken from before any valve power disconnect."
+		(exclude_from_sim no)
+		(at 25.4 154.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ef09c394-7b91-50c2-92f5-ce02f3f0df5d")
+	)
+	(text "PER BOARD: J1 footprint: vertical G125-MV11005M2P (Fajita, default) or horizontal G125-MH11005M4P (Salsa, footprint not drawn yet)."
+		(exclude_from_sim no)
+		(at 25.4 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f4115c8b-1fea-55ad-b74b-d4ca9b4a8f92")
+	)
 	(junction
 		(at 153.67 121.92)
 		(diameter 0)
@@ -984,6 +1144,22 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f0eb243e-38b7-4feb-8c62-5bff92d89f28")
+	)
+	(no_connect
+		(at 82.55 83.82)
+		(uuid "636f7697-f176-5c40-b378-becd2ba0054c")
+	)
+	(no_connect
+		(at 92.71 71.12)
+		(uuid "9fc6c77a-8676-595e-9865-4addfa102303")
+	)
+	(no_connect
+		(at 82.55 71.12)
+		(uuid "c26b3a26-c4c1-5d8c-bedf-8c03da5afba5")
+	)
+	(no_connect
+		(at 92.71 83.82)
+		(uuid "d3ca2e77-e3b0-5835-ad29-d55192cdbaf0")
 	)
 	(wire
 		(pts
@@ -1037,7 +1213,7 @@
 	)
 	(wire
 		(pts
-			(xy 90.17 68.58) (xy 93.98 68.58)
+			(xy 90.17 68.58) (xy 96.52 68.58)
 		)
 		(stroke
 			(width 0)
@@ -1137,7 +1313,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 85.09) (xy 90.17 85.09)
+			(xy 96.52 85.09) (xy 90.17 85.09)
 		)
 		(stroke
 			(width 0)
@@ -1157,7 +1333,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 68.58) (xy 93.98 85.09)
+			(xy 96.52 68.58) (xy 96.52 85.09)
 		)
 		(stroke
 			(width 0)
@@ -1365,16 +1541,45 @@
 		)
 		(uuid "f67c0447-e710-451b-8934-c12a3c8c4ae1")
 	)
-	(hierarchical_label "VS_OPEN"
-		(shape input)
+	(label "VS_OPEN"
 		(at 107.95 93.98 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify left bottom)
 		)
 		(uuid "0e1d5b3c-4ec1-4e77-a93a-8261fe3cb32e")
+	)
+	(label "SW_CLOSED"
+		(at 106.68 121.92 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "477145c3-4437-4891-be6f-f9a95932336c")
+	)
+	(label "SW_OPEN"
+		(at 107.95 66.04 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "86123667-eda6-4e73-b1fb-259f0470b215")
+	)
+	(label "VS_CLOSED"
+		(at 106.68 137.16 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c96922b9-3f84-45ac-81c6-8436dfc187b4")
 	)
 	(hierarchical_label "GND"
 		(shape input)
@@ -1420,17 +1625,6 @@
 		)
 		(uuid "3f1b5b29-4315-4440-a410-92a801145dc8")
 	)
-	(hierarchical_label "SW_CLOSED"
-		(shape input)
-		(at 106.68 121.92 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "477145c3-4437-4891-be6f-f9a95932336c")
-	)
 	(hierarchical_label "VALVE_OPEN_N"
 		(shape output)
 		(at 168.91 66.04 0)
@@ -1453,17 +1647,6 @@
 		)
 		(uuid "7d935757-d92a-4bb4-8fda-c81b94f5c2e1")
 	)
-	(hierarchical_label "SW_OPEN"
-		(shape input)
-		(at 107.95 66.04 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "86123667-eda6-4e73-b1fb-259f0470b215")
-	)
 	(hierarchical_label "+3V3"
 		(shape input)
 		(at 148.59 105.41 0)
@@ -1485,17 +1668,6 @@
 			(justify left)
 		)
 		(uuid "ba3b2efd-a0c6-4b32-aff7-8e2daf6a477d")
-	)
-	(hierarchical_label "VS_CLOSED"
-		(shape input)
-		(at 106.68 137.16 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "c96922b9-3f84-45ac-81c6-8436dfc187b4")
 	)
 	(hierarchical_label "+V2S"
 		(shape input)
@@ -1619,6 +1791,28 @@
 				)
 			)
 		)
+		(property "MPN" "SBAT54SLT1G"
+			(at 148.59 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "onsemi"
+			(at 148.59 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "f79a2ee7-4a90-4d66-827b-f8f00c642ac3")
 		)
@@ -1629,7 +1823,7 @@
 			(uuid "98c48a45-72bc-41b9-ad08-9b89ac2f1692")
 		)
 		(instances
-			(project "10-valve-switch"
+			(project "valve-switch"
 				(path "/619aec54-8733-4c48-962c-0825889412b8"
 					(reference "D2")
 					(unit 1)
@@ -1703,6 +1897,28 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 119.38 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 119.38 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f13caad2-29ea-4d35-bc03-add001d258c2")
 		)
@@ -1710,7 +1926,7 @@
 			(uuid "7dd04322-d251-4496-a0e5-75fadb0e67eb")
 		)
 		(instances
-			(project "10-valve-switch"
+			(project "valve-switch"
 				(path "/619aec54-8733-4c48-962c-0825889412b8"
 					(reference "R_pu1")
 					(unit 1)
@@ -1785,6 +2001,28 @@
 				)
 			)
 		)
+		(property "MPN" "GCM188R71H104KA57J"
+			(at 162.56 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 162.56 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "944405d9-fb36-433f-83e5-ea370848a3a9")
 		)
@@ -1792,7 +2030,7 @@
 			(uuid "83b7887c-fc52-4601-a0a4-0f82bb1c36d1")
 		)
 		(instances
-			(project "10-valve-switch"
+			(project "valve-switch"
 				(path "/619aec54-8733-4c48-962c-0825889412b8"
 					(reference "C1")
 					(unit 1)
@@ -1865,6 +2103,28 @@
 				)
 			)
 		)
+		(property "MPN" "RC1206FR-07680RL"
+			(at 115.57 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 115.57 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "43a0b270-8f81-420a-bea9-92ec15c4c86a")
 		)
@@ -1872,7 +2132,7 @@
 			(uuid "a0324e46-80d6-4d95-a1bd-41f1d27eac50")
 		)
 		(instances
-			(project "10-valve-switch"
+			(project "valve-switch"
 				(path "/619aec54-8733-4c48-962c-0825889412b8"
 					(reference "R_vs2")
 					(unit 1)
@@ -1945,6 +2205,28 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 133.35 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 133.35 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c305dcd3-67d6-43eb-b800-ee73cd78ce06")
 		)
@@ -1952,7 +2234,7 @@
 			(uuid "f6976517-1d23-43ed-8c79-d4dfac7d38c2")
 		)
 		(instances
-			(project "10-valve-switch"
+			(project "valve-switch"
 				(path "/619aec54-8733-4c48-962c-0825889412b8"
 					(reference "R_s1")
 					(unit 1)
@@ -2027,6 +2309,28 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 118.11 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 118.11 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b07f7d6d-11f8-42e9-af4b-674d0e239eed")
 		)
@@ -2034,7 +2338,7 @@
 			(uuid "e9baebc9-5c94-4ec5-862b-cde11965e178")
 		)
 		(instances
-			(project "10-valve-switch"
+			(project "valve-switch"
 				(path "/619aec54-8733-4c48-962c-0825889412b8"
 					(reference "R_pu2")
 					(unit 1)
@@ -2109,6 +2413,28 @@
 				)
 			)
 		)
+		(property "MPN" "GCM188R71H104KA57J"
+			(at 161.29 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 161.29 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "a5abd544-2354-4295-bf89-a0de9f795f88")
 		)
@@ -2116,7 +2442,7 @@
 			(uuid "564b8914-3061-4569-a076-cb842e4e0306")
 		)
 		(instances
-			(project "10-valve-switch"
+			(project "valve-switch"
 				(path "/619aec54-8733-4c48-962c-0825889412b8"
 					(reference "C2")
 					(unit 1)
@@ -2191,6 +2517,28 @@
 				)
 			)
 		)
+		(property "MPN" "SBAT54SLT1G"
+			(at 149.86 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "onsemi"
+			(at 149.86 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "710e173b-0232-436f-9e5d-10024ac23ac7")
 		)
@@ -2201,7 +2549,7 @@
 			(uuid "288b214f-9175-41f0-824e-1cd5542f59ee")
 		)
 		(instances
-			(project "10-valve-switch"
+			(project "valve-switch"
 				(path "/619aec54-8733-4c48-962c-0825889412b8"
 					(reference "D1")
 					(unit 1)
@@ -2274,6 +2622,28 @@
 				)
 			)
 		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 132.08 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 132.08 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a53e9851-c956-49b1-abde-ac9a4dd294e6")
 		)
@@ -2281,7 +2651,7 @@
 			(uuid "ffa83741-118f-482c-acf8-ca350dfa8521")
 		)
 		(instances
-			(project "10-valve-switch"
+			(project "valve-switch"
 				(path "/619aec54-8733-4c48-962c-0825889412b8"
 					(reference "R_s2")
 					(unit 1)
@@ -2290,7 +2660,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_02x03_Top_Bottom")
+		(lib_id "Connector_Generic:Conn_02x05_Top_Bottom")
 		(at 87.63 76.2 90)
 		(mirror x)
 		(unit 1)
@@ -2302,7 +2672,7 @@
 		(dnp no)
 		(uuid "f5445edb-f3dc-4c70-a4e1-ae75c5611c26")
 		(property "Reference" "J1"
-			(at 98.044 76.454 90)
+			(at 100.838 76.708 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2312,8 +2682,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Conn_02x03_Top_Bottom"
-			(at 119.38 79.248 90)
+		(property "Value" "G125-MV11005M2P"
+			(at 117.856 78.486 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2323,7 +2693,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "hipr-valve-switch:G125-MV10605M2P"
+		(property "Footprint" "hipr-valve-switch:G125-MV11005M2P"
 			(at 87.63 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2334,7 +2704,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://content.harwin.com/asset/9080e3a3-bca3-45d8-8fc9-6c172eec098d/DRG-02638-Technical-Drawing-Datasheet-G125-MV1XX05M2P-pdf.pdf"
 			(at 87.63 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2345,7 +2715,29 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, double row, 02x03, top/bottom pin numbering scheme (row 1: 1...pins_per_row, row2: pins_per_row+1 ... num_pins), script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Generic connector, double row, 02x05, top/bottom pin numbering scheme (row 1: 1...pins_per_row, row2: pins_per_row+1 ... num_pins), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 87.63 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "G125-MV11005M2P"
+			(at 87.63 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Harwin"
 			(at 87.63 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2357,25 +2749,37 @@
 			)
 		)
 		(pin "1"
-			(uuid "1af6e00a-0307-418a-8888-d7e6737ec4db")
-		)
-		(pin "4"
-			(uuid "fa1d4304-1bc5-4b9f-aea8-e41658ce2895")
-		)
-		(pin "5"
-			(uuid "a16bd0e4-eed0-4294-aeaa-a9c8c4fcf158")
+			(uuid "cbdf21a2-0e6f-5027-9ef4-9f2812975013")
 		)
 		(pin "2"
-			(uuid "977b444f-bbf2-4004-ac8f-035b8694f52e")
+			(uuid "6b04a1a3-43f1-5994-bcd8-51a67570cb98")
 		)
 		(pin "3"
-			(uuid "5a042e7e-1aa9-4f3b-b5e8-4b2f4a53d1ce")
+			(uuid "11ddcef6-488e-52d5-a6c6-e2382d7bb5d7")
+		)
+		(pin "4"
+			(uuid "475e66e6-60b5-5c6d-a2ba-95814d196800")
+		)
+		(pin "5"
+			(uuid "6e7872e1-8854-5bda-b557-9115d433a1e8")
 		)
 		(pin "6"
-			(uuid "d72f347f-f438-4af3-9275-2c4738356afd")
+			(uuid "53c93828-2bdf-5165-b5fe-6e9cdf1012ed")
+		)
+		(pin "7"
+			(uuid "8d8cf63a-8ae2-5e9a-8c61-6608d436a533")
+		)
+		(pin "8"
+			(uuid "4b07978b-1e7c-556e-8122-20527a30b536")
+		)
+		(pin "9"
+			(uuid "735cce25-8be8-5c65-a84f-207278a20db0")
+		)
+		(pin "10"
+			(uuid "5f58aed3-3667-5767-b31f-4da1f5a16150")
 		)
 		(instances
-			(project "10-valve-switch"
+			(project "valve-switch"
 				(path "/619aec54-8733-4c48-962c-0825889412b8"
 					(reference "J1")
 					(unit 1)
@@ -2448,6 +2852,28 @@
 				)
 			)
 		)
+		(property "MPN" "RC1206FR-07680RL"
+			(at 116.84 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 116.84 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "8af8865b-4014-4e8e-967a-541b51b0f10d")
 		)
@@ -2455,7 +2881,7 @@
 			(uuid "a8a5b699-2d6f-4637-83c5-e4ae605badef")
 		)
 		(instances
-			(project "10-valve-switch"
+			(project "valve-switch"
 				(path "/619aec54-8733-4c48-962c-0825889412b8"
 					(reference "R_vs1")
 					(unit 1)
