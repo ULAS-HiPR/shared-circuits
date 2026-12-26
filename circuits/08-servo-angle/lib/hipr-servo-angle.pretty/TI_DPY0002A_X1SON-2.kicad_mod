@@ -1,0 +1,72 @@
+(footprint "TI_DPY0002A_X1SON-2"
+  (version 20241229)
+  (generator "hipr_script")
+  (layer "F.Cu")
+  (descr "TI X1SON-2, 1.0 x 0.6 mm body, DPY0002A. Land pattern from TI's EXAMPLE BOARD LAYOUT (TPD1E04U04 datasheet SLVSDG4): 2x (0.3 x 0.5) mm pads at 0.7 mm pitch, R0.05 corners, non-solder-mask-defined (mask 0.07 all round); stencil = pads, 0.1 mm thick. Pin 1 = IO, pin 2 = GND.")
+  (tags "X1SON DPY0002A TPD1E04U04 ESD")
+  (property "Reference" "REF**"
+    (at 0 -1.1 0)
+    (layer "F.SilkS")
+    (effects
+      (font
+        (size 0.6 0.6)
+        (thickness 0.1))))
+  (property "Value" "TI_DPY0002A_X1SON-2"
+    (at 0 1.1 0)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 0.6 0.6)
+        (thickness 0.1))))
+  (attr smd)
+  (fp_line
+    (start -0.85 -0.4)
+    (end -0.85 0.4)
+    (stroke
+      (width 0.12)
+      (type solid))
+    (layer "F.SilkS"))
+  (fp_rect
+    (start -0.5 -0.3)
+    (end 0.5 0.3)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (fill no)
+    (layer "F.Fab"))
+  (fp_line
+    (start -0.3 -0.3)
+    (end -0.3 0.3)
+    (stroke
+      (width 0.1)
+      (type solid))
+    (layer "F.Fab"))
+  (fp_rect
+    (start -1.05 -0.55)
+    (end 0.75 0.55)
+    (stroke
+      (width 0.05)
+      (type solid))
+    (fill no)
+    (layer "F.CrtYd"))
+  (fp_text user "${REFERENCE}"
+    (at 0 0 0)
+    (layer "F.Fab")
+    (effects
+      (font
+        (size 0.25 0.25)
+        (thickness 0.04))))
+  (pad "1" smd roundrect
+    (at -0.35 0)
+    (size 0.3 0.5)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.1667)
+    (solder_mask_margin 0.07))
+  (pad "2" smd roundrect
+    (at 0.35 0)
+    (size 0.3 0.5)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.1667)
+    (solder_mask_margin 0.07))
+  (embedded_fonts no)
+)
