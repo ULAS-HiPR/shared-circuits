@@ -1,0 +1,161 @@
+(footprint "PowerDI123_AL5809"
+	(version 20241229)
+	(generator "hipr_script")
+	(layer "F.Cu")
+	(descr "Diodes PowerDI123 (Type B) for the AL5809. Pads from the Suggested Pad Layout: two 1.05 x 1.50 mm, 4.10 mm overall. THE STRIPE IS PIN 2 (OUT), datasheet p.11. KiCad's own D_PowerDI-123 has pin 1 at the stripe, which is wrong for this part.")
+	(attr smd)
+	(property "Reference" "REF**"
+		(at 0 -2.14 0)
+		(layer "F.SilkS")
+		(uuid "e89e9717-a958-5b45-9daf-2810908cb59d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "PowerDI123_AL5809"
+		(at 0 2.14 0)
+		(layer "F.Fab")
+		(uuid "b6ff0a2a-8328-5dd4-8f15-84298894ca7d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -2.3 -1.14)
+		(end 2.3 -1.14)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "72252537-7f32-5007-ad07-424e5cc60814")
+	)
+	(fp_line
+		(start 2.3 -1.14)
+		(end 2.3 1.14)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "da26fd5f-64a1-5da8-91a7-fdf8fe12bcfc")
+	)
+	(fp_line
+		(start 2.3 1.14)
+		(end -2.3 1.14)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "9d456f3f-6fcd-56a4-9806-5482e28772ba")
+	)
+	(fp_line
+		(start -2.3 1.14)
+		(end -2.3 -1.14)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "fcc8da6f-e5c7-5305-bedb-7451ef811538")
+	)
+	(fp_line
+		(start -1.4 -0.89)
+		(end 1.4 -0.89)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a5c77729-1bf0-548c-b5df-78f0cd843dd4")
+	)
+	(fp_line
+		(start 1.4 -0.89)
+		(end 1.4 0.89)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "6749ac0a-a45a-5410-8523-6f1ba90145c8")
+	)
+	(fp_line
+		(start 1.4 0.89)
+		(end -1.4 0.89)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9a41f27d-dcde-5bb6-9ac5-cacf583bac3d")
+	)
+	(fp_line
+		(start -1.4 0.89)
+		(end -1.4 -0.89)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c3e183b0-b218-5773-a333-5162709182c1")
+	)
+	(fp_line
+		(start -2.25 -1)
+		(end 1.65 -1)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5cc20eb7-0bb1-55e6-b1b6-72e7d92663ef")
+	)
+	(fp_line
+		(start -2.25 1)
+		(end 1.65 1)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "063d315b-1aa0-52c3-88de-ce5c579da4d0")
+	)
+	(fp_line
+		(start -2.25 -1)
+		(end -2.25 1)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "55ff7561-7ad7-5b79-b5c5-5a758a5beb0a")
+	)
+	(fp_line
+		(start -0.8 -0.89)
+		(end -0.8 0.89)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "a0884c3c-489b-5e71-8dc4-f46055d66d9a")
+	)
+	(pad "2" smd rect
+		(at -1.525 0)
+		(size 1.05 1.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "570353ac-389b-5975-882f-7bc3059477fb")
+	)
+	(pad "1" smd rect
+		(at 1.525 0)
+		(size 1.05 1.5)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "26811e2a-76f1-513d-885b-fd0509f30577")
+	)
+)

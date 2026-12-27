@@ -1,0 +1,141 @@
+(footprint "L_Bourns_SRN5040"
+	(version 20241229)
+	(generator "hipr_script")
+	(layer "F.Cu")
+	(descr "Bourns SRN5040, 5.0 x 5.0 x 4.0 mm. Pads from the datasheet's Recommended Layout: two 1.5 x 4.0 mm, 5.1 mm overall.")
+	(attr smd)
+	(property "Reference" "REF**"
+		(at 0 -3.75 0)
+		(layer "F.SilkS")
+		(uuid "b84930a5-a9ee-5a3f-869a-f16c93e8851e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "L_Bourns_SRN5040"
+		(at 0 3.75 0)
+		(layer "F.Fab")
+		(uuid "9a150491-a31c-5054-8574-7f0225d0d642")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -2.8 -2.75)
+		(end 2.8 -2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "97f2021d-cf4d-5969-a4f4-defa03f09ece")
+	)
+	(fp_line
+		(start 2.8 -2.75)
+		(end 2.8 2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "cceac624-3b49-5a4f-8397-224aeced7ede")
+	)
+	(fp_line
+		(start 2.8 2.75)
+		(end -2.8 2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c52aaf6a-6224-59fd-a5d3-d4b835371034")
+	)
+	(fp_line
+		(start -2.8 2.75)
+		(end -2.8 -2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "1c89c6a8-6edc-5f53-b5d7-ae84ebe3d45b")
+	)
+	(fp_line
+		(start -2.5 -2.5)
+		(end 2.5 -2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "fa6f90aa-980e-5361-9104-c0cf7334e283")
+	)
+	(fp_line
+		(start 2.5 -2.5)
+		(end 2.5 2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "2910cf5e-c083-5fc3-b726-87f9549eed05")
+	)
+	(fp_line
+		(start 2.5 2.5)
+		(end -2.5 2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ecbcb623-3727-5015-9d35-729f91669506")
+	)
+	(fp_line
+		(start -2.5 2.5)
+		(end -2.5 -2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8c7916a5-fb4a-5f9d-88d5-cc222f498e45")
+	)
+	(fp_line
+		(start -1 -2.61)
+		(end 1 -2.61)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ebfdaefe-235f-5cb0-9b53-77012d984c96")
+	)
+	(fp_line
+		(start -1 2.61)
+		(end 1 2.61)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "72c62456-cb64-5949-b2d3-94d080862039")
+	)
+	(pad "1" smd rect
+		(at -1.8 0)
+		(size 1.5 4)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "712c2f81-a0fd-5883-a801-a2f44619c0e9")
+	)
+	(pad "2" smd rect
+		(at 1.8 0)
+		(size 1.5 4)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "878f8826-6e9e-5556-a5e1-729ef1963d46")
+	)
+)
