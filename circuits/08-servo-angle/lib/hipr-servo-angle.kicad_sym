@@ -1,136 +1,208 @@
 (kicad_symbol_lib
   (version 20241209)
   (generator hipr_script)
-  (symbol "TPS2553DBVR"
-    (pin_names
-      (offset 0.508))
-    (in_bom yes)
-    (on_board yes)
-    (property "Reference" "U"
-      (at -10.16 8.89 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "TPS2553DBVR"
-      (at -10.16 7.620000000000001 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
-      (at 0 0 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps2553.pdf"
-      (at 0 0 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "MPN" "TPS2553DBVR"
-      (at 0 0 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Manufacturer" "Texas Instruments"
-      (at 0 0 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Description" "Current-limited power switch, 2.5-6.5 V, active-high EN, constant-current limit"
-      (at 0 0 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Library_Check" "From Ogma2_Circuit TPS2553DBVR-1_Functional (same SOT-23 pinout, TI SLVS841 p5)"
-      (at 0 0 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (symbol "TPS2553DBVR_0_1"
-      (rectangle
-        (start -10.16 10.16)
-        (end 10.16 -10.16)
-        (stroke
-          (width 0.254)
-          (type default))
-        (fill
-          (type background))))
-    (symbol "TPS2553DBVR_1_1"
-      (pin power_in line
-        (at -15.24 5.08 0)
-        (length 5.08)
-        (name "IN"
-          (effects
-            (font
-              (size 1 1))))
-        (number "1"
-          (effects
-            (font
-              (size 1 1)))))
-      (pin power_in line
-        (at 0 -15.24 90)
-        (length 5.08)
-        (name "GND"
-          (effects
-            (font
-              (size 1 1))))
-        (number "2"
-          (effects
-            (font
-              (size 1 1)))))
-      (pin input line
-        (at -15.24 -5.08 0)
-        (length 5.08)
-        (name "EN"
-          (effects
-            (font
-              (size 1 1))))
-        (number "3"
-          (effects
-            (font
-              (size 1 1)))))
-      (pin open_collector line
-        (at 15.24 -5.08 180)
-        (length 5.08)
-        (name "~{FAULT}"
-          (effects
-            (font
-              (size 1 1))))
-        (number "4"
-          (effects
-            (font
-              (size 1 1)))))
-      (pin passive line
-        (at 5.08 -15.24 90)
-        (length 5.08)
-        (name "ILIM"
-          (effects
-            (font
-              (size 1 1))))
-        (number "5"
-          (effects
-            (font
-              (size 1 1)))))
-      (pin power_out line
-        (at 15.24 5.08 180)
-        (length 5.08)
-        (name "OUT"
-          (effects
-            (font
-              (size 1 1))))
-        (number "6"
-          (effects
-            (font
-              (size 1 1)))))))
-  (symbol "TPD1E04U04"
+  (symbol "LT1761ES5-3.3"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -10.16 8.89 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "LT1761ES5-3.3"
+				(at -10.16 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:TSOT-23-5"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/1761sff.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "3.3 V 100 mA regulator, 20 V max in, OUT rated to +/-20 V, shutdown pin"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "LT1761ES5-3.3#TRMPBF"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Analog Devices"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Library_Check" "Pins from the LT1761 datasheet pin configuration, fixed-voltage S5 package: 1 IN, 2 GND, 3 SHDN, 4 BYP, 5 OUT"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "LT1761ES5-3.3_0_1"
+				(rectangle
+					(start -10.16 10.16)
+					(end 10.16 -15.24)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "LT1761ES5-3.3_1_1"
+				(pin power_in line
+					(at -15.24 5.08 0)
+					(length 5.08)
+					(name "IN"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -20.32 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -15.24 -10.16 0)
+					(length 5.08)
+					(name "~{SHDN}"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 -10.16 180)
+					(length 5.08)
+					(name "BYP"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 15.24 5.08 180)
+					(length 5.08)
+					(name "OUT"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+  (symbol "TSD12"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -138,8 +210,12 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "D"
 				(at 2.54 1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -147,8 +223,10 @@
 					(justify left)
 				)
 			)
-			(property "Value" "TPD1E04U04"
+			(property "Value" "TSD12"
 				(at 2.54 -1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -156,8 +234,10 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "hipr-servo-angle:TI_DPY0002A_X1SON-2"
+			(property "Footprint" "Diode_SMD:D_SOD-323"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(hide yes)
 				(effects
 					(font
@@ -165,8 +245,10 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpd1e04u04.pdf"
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tsd12.pdf"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(hide yes)
 				(effects
 					(font
@@ -174,8 +256,10 @@
 					)
 				)
 			)
-			(property "Description" "1-channel unidirectional ESD diode, VRWM 3.6 V, X1SON-2 (0402 footprint). Pin 1 IO, pin 2 GND (TI SLVSDG4B)"
+			(property "Description" "1-channel unidirectional TVS diode, VRWM 12 V, SOD-323. Pin 1 IO (cathode), pin 2 GND (anode)"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(hide yes)
 				(effects
 					(font
@@ -183,19 +267,7 @@
 					)
 				)
 			)
-			(symbol "TPD1E04U04_0_1"
-				(polyline
-					(pts
-						(xy -1.27 -1.016) (xy 1.27 -1.016) (xy 0 1.016) (xy -1.27 -1.016)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
+			(symbol "TSD12_0_1"
 				(polyline
 					(pts
 						(xy -1.778 1.524) (xy -1.27 1.016) (xy 1.27 1.016) (xy 1.778 0.508)
@@ -208,8 +280,20 @@
 						(type none)
 					)
 				)
+				(polyline
+					(pts
+						(xy -1.27 -1.016) (xy 1.27 -1.016) (xy 0 1.016) (xy -1.27 -1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
 			)
-			(symbol "TPD1E04U04_1_1"
+			(symbol "TSD12_1_1"
 				(pin passive line
 					(at 0 3.81 270)
 					(length 2.794)
