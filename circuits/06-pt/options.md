@@ -1,5 +1,7 @@
 # 06 · PT: how to power it and how to read it
 
+**28 December: the circuit is in [PR #5](https://github.com/ULAS-HiPR/shared-circuits/pull/5).** It follows options A and 1 below, with three changes: the TPS61170 instead of the LM27313, each sensor's + wire measured instead of the 15 V rail, and a shunt made of two 75 Ω parts so it survives 8.4 V on the return wire.
+
 For Serafina. Researched by Claude (Opus) for Seán, 23 December 2026. Seán hasn't checked it yet.
 The circuit is yours. This is material for your decision, and section 7 is only my recommendation.
 
@@ -155,7 +157,7 @@ One small converter makes 15 V, and three limiters share it out. Each limiter st
 - **Parts:** [LM27313XMFX](https://jlcpcb.com/partdetail/C341750) (18,784; $0.62; 2.7–14 V in, up to 28 V out, [data sheet](https://ti.com/lit/gpn/LM27313)); 10 µH coil [SWPA4030S100MT](https://jlcpcb.com/partdetail/C38117) (88,693); diode [MBR0540T1G](https://jlcpcb.com/partdetail/C21353) (107,007); capacitors [10 µF 25 V](https://jlcpcb.com/partdetail/C14860), already on Burrito.
 - **Area:** about 200 mm², a strip 2.5 mm deep across an 80 mm board.
 - **Cut wire:** that channel reads 0 V. The others carry on.
-- **Short:** that channel reads full scale. The others carry on.
+- **Short:** to GND, that channel reads 0 mA, like a cut wire. To the return wire, it reads full scale. The others carry on.
 - **Dead boost:** all three go wrong together. Only the rail measurement shows it.
 - **What kills it:** one failure takes all three sensors.
 
@@ -213,7 +215,7 @@ The shunt makes the voltage, a resistor and a capacitor smooth it, and the MCU's
 
 - **Parts:** 150 Ω 0.1 % [RT1206BRD07150RL](https://jlcpcb.com/partdetail/C870430) (53,538); diode pair [BAV199](https://jlcpcb.com/partdetail/C68971) (58,355); 100 nF [C14663](https://jlcpcb.com/partdetail/C14663), already on Burrito.
 - **Area:** about 40 mm².
-- **Cut wire:** 0 V. **Short:** full scale. **Dead boost:** unknown, so check the rail.
+- **Cut wire:** 0 V. **Short:** 0 V to GND, full scale to the return wire. **Dead boost:** unknown, so check the rail.
 - **What kills it:** a bad 3.3 V reference, or a noisy ground. The LM4040 deals with the first and layout with the second.
 
 ### 2. The same, with an op-amp in between
