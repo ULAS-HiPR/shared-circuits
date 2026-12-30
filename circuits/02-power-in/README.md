@@ -38,7 +38,7 @@ Proposed in D-1Dec.2, not decided yet; changed for 2S on 14 December.
 ## Per board
 
 - Salsa: its two RCS solenoids need a coil that runs at 6–8.4 V, or a boost on Salsa (D-14Dec.5).
-- Fajita and the e-regs: two inputs, see requirement 3. The servo wire is shared by all their valve servos and fused at the pack (25 A slow, proposed), so the 20 A on PROP above is out of date for them. Details: Fajita's [valve power disconnect](https://github.com/ULAS-HiPR/fajita/blob/main/interfaces/valve-power-disconnect.md) page.
+- Fajita and the e-regs: two inputs, see requirement 3. The servo wire is shared by all their valve servos and fused at the pack (30 A slow, proposed), so the 20 A on PROP above is out of date for them. Details: Fajita's [valve power disconnect](https://github.com/ULAS-HiPR/fajita/blob/main/interfaces/valve-power-disconnect.md) page.
 
 ## Parts
 
