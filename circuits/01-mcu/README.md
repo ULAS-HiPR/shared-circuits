@@ -10,6 +10,8 @@ Changed on 30 December 2026: the 100-pin chip on all three boards. Fajita has de
 - Not the 64-pin STM32H563RIT6: it has 49 pins to use, and Fajita needs about 55 and Salsa about 50. The 100-pin has 80.
 - The STM32H563VGT6 is the same chip with 1 MB of flash instead of 2, pin for pin. Burrito's first boards carry it, because JLC had next to none of the VIT6 (Ogma2 D-9Dec.4). Draw the VIT6; either one fits.
 - From Burrito: 16 MHz and 32.768 kHz crystals, NRST, BOOT0 pulled low with a pad, SWD on a TC2030-NL with Burrito's pin map, and USB-C (GCT USB4105-GF-A) with a USBLC6-2.
+- **The watchdog is the one inside the STM32,** with no extra part (Ogma2's [D-30Dec.4](https://github.com/ULAS-HiPR/ogma2/blob/main/decisions.md)). Bring NRST out as a label, so a board can add one outside, like Burrito's TPS3430.
+- **VBAT goes straight to 3.3 V,** with 100 nF beside the pin (Ogma2's [D-30Dec.5](https://github.com/ULAS-HiPR/ogma2/blob/main/decisions.md)). That's what ST says to do without a battery ([AN5711](https://www.st.com/resource/en/application_note/an5711-getting-started-with-stm32h5-mcu-hardware-development.pdf), 2.1.4). Burrito holds its VBAT up with 100 µF, because it has to remember where it was in the flight if the supply dips. These boards start again in Safe.
 - **USB comes from a different sheet.** Burrito's flight MCU has no USB, so its PA11 and PA12 only go to test pads. Here PA11 is USB D− and PA12 is USB D+. Copy the USB-C part from 04c-usb-service, on Burrito's comms side.
 - Open: the H563 has two CAN ports, whatever its size. An e-reg and Salsa need one each. Fajita wants more: Burrito, the e-regs, and maybe a wire to the ground until lift-off. That's Fajita's to settle, and it doesn't change this circuit.
 
