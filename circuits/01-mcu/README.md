@@ -4,13 +4,16 @@ The STM32 and what it needs to run. Used on Fajita, the e-regs and Salsa.
 
 ## Starting points
 
-Proposed in D-1Dec.5, not decided yet.
+Changed on 30 December 2026: the 100-pin chip on all three boards. Fajita has decided it (its [D-30Dec.2](https://github.com/ULAS-HiPR/fajita/blob/main/decisions.md)). Kione and Seán Noone still have to record it for the e-regs and Salsa.
 
-- STM32H563RIT6, the same chip as Burrito, so there's one firmware base and one toolchain.
+- **STM32H563VIT6, 100 pins.** The same chip as Burrito's flight MCU, so there's one firmware base and one toolchain.
+- Not the 64-pin STM32H563RIT6: it has 49 pins to use, and Fajita needs about 55 and Salsa about 50. The 100-pin has 80.
+- The STM32H563VGT6 is the same chip with 1 MB of flash instead of 2, pin for pin. Burrito's first boards carry it, because JLC had next to none of the VIT6 (Ogma2 D-9Dec.4). Draw the VIT6; either one fits.
 - From Burrito: 16 MHz and 32.768 kHz crystals, NRST, BOOT0 pulled low with a pad, SWD on a TC2030-NL with Burrito's pin map, and USB-C (GCT USB4105-GF-A) with a USBLC6-2.
-- Open: the H563 has two FDCANs. Check that's enough for Fajita.
+- **USB comes from a different sheet.** Burrito's flight MCU has no USB, so its PA11 and PA12 only go to test pads. Here PA11 is USB D− and PA12 is USB D+. Copy the USB-C part from 04c-usb-service, on Burrito's comms side.
+- Open: the H563 has two CAN ports, whatever its size. An e-reg and Salsa need one each. Fajita wants more: Burrito, the e-regs, and maybe a wire to the ground until lift-off. That's Fajita's to settle, and it doesn't change this circuit.
 
-Reference: Burrito's [02-flight-mcu](https://github.com/ULAS-HiPR/ogma2/blob/main/hardware/burrito/02-flight-mcu.kicad_sch) and [02a-flight-support](https://github.com/ULAS-HiPR/ogma2/blob/main/hardware/burrito/02a-flight-support.kicad_sch) sheets.
+Reference: Burrito's [02-flight-mcu](https://github.com/ULAS-HiPR/ogma2/blob/main/hardware/burrito/02-flight-mcu.kicad_sch), [02a-flight-support](https://github.com/ULAS-HiPR/ogma2/blob/main/hardware/burrito/02a-flight-support.kicad_sch) and [04c-usb-service](https://github.com/ULAS-HiPR/ogma2/blob/main/hardware/burrito/04c-usb-service.kicad_sch) sheets.
 
 ## Connections
 
@@ -20,7 +23,9 @@ Reference: Burrito's [02-flight-mcu](https://github.com/ULAS-HiPR/ogma2/blob/mai
 
 ## Per board
 
--
+- Bring every pin this circuit doesn't use out as a label. Each board uses different ones.
+- An e-reg uses about 41 of the 80: debug, crystals and USB 9, CAN 3, pressure 5, thermocouples 5, angle sensor 4, valve switches 4, servos 3, the servos' protection 3, LEDs 3, supply readings 2. That counts its two vents as servos, which James still has to confirm; without them it's about 35.
+- All three counts are rough (30 December). Checked against ST's pin data: every function on each list gets its own pin at the same time.
 
 ## Parts
 

@@ -1,7 +1,7 @@
 # 07 · TC
 
 Reads one thermocouple. One snippet is one channel.
-Used on: Fajita, 2 channels for now (James, 22 Dec: "2 Type K/T RS thermocouples for now. If we don't need them you can just remove but I think we will").
+Used on: Fajita, 2 channels for now (James, 22 Dec: "2 Type K/T RS thermocouples for now. If we don't need them you can just remove but I think we will"). Also the two e-regs, about 2 channels each, on the nitrous tank (James, 22 Dec; it could still change).
 
 ## Starting points
 
