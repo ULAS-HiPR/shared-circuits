@@ -28,6 +28,7 @@ From Ogma2's decisions D-14Dec.5 to D-14Dec.13, unless marked.
 - Provisional sizes, from the 14 Dec 2S pass, not the decision text: Molicel P45B cells, AV 2S1P, actuator 2S2P, CATS Vega 2S1P.
 - The servos run straight off the 2S pack, 6.0–8.4 V at the servo, with no converter at the load (D-14Dec.5).
 - PROP (to Fajita) and ACT (to Salsa, through Salsa's key) each leave the 2S actuator pack through their own fuse at the pack, in the harness. They don't pass through Churro, and nothing on Churro switches them (D-14Dec.10).
+- Changed on 30 December for Fajita and the e-regs (Fajita D-30Dec.1): their valve servos share one switched servo wire, and their electronics have separate small feeds. See [the valve power disconnect](https://github.com/ULAS-HiPR/fajita/blob/main/interfaces/valve-power-disconnect.md).
 - Fajita and Salsa each judge their own servo supply on the board and report one state, "servo supply OK", in their CAN health message. No voltage or current value goes on CAN (D-14Dec.12).
 - Fins and valves use the DFRobot SER0064, rated 5–8.4 V, straight off the 2S pack. PROP is fused at 20 A and ACT at 25 A at the pack, provisional (D-14Dec.13). ACT's connector on Salsa carries 40 A (D-28Dec.1).
 - Salsa's two RCS solenoids need a coil that runs at 6–8.4 V, or a boost on Salsa (D-14Dec.5).

@@ -110,14 +110,14 @@ If a CAN plug did go in part-way (inferred from the pinouts; CAN is 1 H, 2 L, 3 
 
 ## Per board
 
-* `PER BOARD:` `+V2S` connects to the board's 2S actuator feed: PROP on Fajita (D-14Dec.10), ACT on Salsa.
+* `PER BOARD:` `+V2S` connects to the board's 2S feed: the electronics input on Fajita (its D-30Dec.1), ACT on Salsa.
 * `PER BOARD:` J1's footprint. Both options have the same ten contacts and the same pinout; only the direction the cable leaves the board changes.
 
   * Fajita (default): G125-MV11005M2P, vertical (cable leaves straight up). Its footprint is in `lib/`: Burrito's 6-contact CAN footprint (Ogma2 D-9Dec.6) widened to 10 contacts, with the studs 12.80 mm apart and the pin field 5.00 mm long (Harwin DRG-02638, Table 1). No 3D model yet. Pin 1's corner, the 1–5 / 6–10 row numbering and the hole sizes are copied from Burrito's footprint, which was itself inferred from Harwin's text: before ordering, check them against Harwin C125XX or a real part (ideally against Burrito's built J501), and hold a part against a 1:1 print. If the rows were mirrored, VCC and OUT would swap: nothing is damaged, and T1 would catch it.
   * Salsa: G125-MH11005M4P, horizontal (cable leaves sideways), because Salsa's connectors must be horizontal (Ogma2 D-14Dec.1). It exists, but stock is thin: RS had 30 and e-sonic 21 on 24 Dec, and DigiKey quotes a 13-week lead time. Its footprint isn't in `lib/` yet; it gets drawn from Harwin's drawing when Salsa places this snippet.
 * `PER BOARD:` silkscreen each J1 with its valve's name, matching the label on the lead.
 * `PER BOARD:` contact counts. On Fajita, Gecko 2×5 means "valve position". Other harness connectors (06-pt, 07-tc) should avoid 10 contacts, and larger Gecko counts too unless a valve plug is shown by hand not to go in part-way.
-* `PER BOARD:` the valve power disconnect. EuRoC recommends ("should") a manual disconnect in the valves' hot line, not the return (Appendix E1; Ogma2's propulsion boundary doc), and where it sits isn't decided yet. If it ends up on Fajita, take `+V2S` from *before* it, so the valve positions can still be read with valve power off.
+* `PER BOARD:` the valve power disconnect. EuRoC recommends ("should") a manual disconnect in the valves' hot line, not the return (Appendix E1; Ogma2's propulsion boundary doc), and it's a switch on the access panel, in the servo wire only ([Fajita D-30Dec.1](https://github.com/ULAS-HiPR/fajita/blob/main/interfaces/valve-power-disconnect.md)). Connect `+V2S` to the electronics input, not the servo wire, so the valve positions can still be read with valve power off.
 * `GPIO`: any 5 V-tolerant (FT) GPIO pin with an interrupt line. No internal pull-up (the external one is on the sheet).
 
 ## Parts
@@ -204,5 +204,4 @@ A person touching the connector can put a kV-level spike on a signal line. The p
 |-|-|
 |Magnet and bracket on each valve|Propulsion, with Serafina|
 |Whether a 6-contact Gecko plug can be pushed part-way into J1's 10-contact shroud (try one by hand)|Serafina|
-|Where the valve power disconnect sits (EuRoC Appendix E1)|Propulsion / avionics|
 |Cable side of J1: part numbers found (Parts, way A or B). Left: ask Seán whether the team has a Z125-900 Gecko crimp tool (yes → way A; no → way B), ask the harness owner the wire gauge (way A) and lead length (way B), and confirm on Harwin's "Gecko-SL Mating Profiles" catalogue page that G125-2241096F1 mates with G125-MV11005M2P|Serafina, with Seán and the harness owner|
