@@ -17,6 +17,7 @@ Who has which circuit, and the parts proposed for it, are on the Notion page: [S
 | [08-servo-angle](circuits/08-servo-angle) | Reading a servo's angle sensor |
 | [09-test-points](circuits/09-test-points) | Test points, so every board is probed the same way |
 | [10-valve-switch](circuits/10-valve-switch) | Whether an on/off valve is fully open or closed |
+| [11-servo-out](circuits/11-servo-out) | Power, protection and signal for one servo |
 
 There is no 04: the servo rail was deleted on 14 December (D-14Dec.5).
 
