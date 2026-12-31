@@ -217,7 +217,7 @@ What the e-reg does when a check fails is for the e-reg's owner to decide.
 |Board end|An STM32H5 board, 3 × 1 kΩ in series, 2 × 10 kΩ pull-ups on chip select and data, and a small test program that prints the readings on a laptop|
 |Between them|3 m of cable|
 |Moving parts|The real magnet, the servo with its own bench supply (its GND joined to the STM32 board's), a stand to hold the sensor, spacers for gaps of 2, 3 and 4 mm, a solid stop for the stall test, and a protractor or indexed jig (a plate with holes at known angles)|
-|Measuring|A logic analyser, and for step 5 a freezer, a gentle heat source and a thermocouple|
+|Measuring|A logic analyser, a multimeter with a 10 A range (step 6), and for step 5 a freezer, a gentle heat source and a thermocouple|
 
 **What to do:**
 
@@ -226,6 +226,11 @@ What the e-reg does when a check fails is for the e-reg's owner to decide.
 3. Measure how the reading and `D_MAG` change with the gap, from 2 to 4 mm. Then shift the magnet sideways, and remove it. Record what gets flagged, and set the `D_MAG` limit from that.
 4. Short the data wire to GND and to 3.3 V, on the cable side of the 1 kΩ resistors, then unplug it. Do the same with chip select shorted to GND. Pass: every read rejected.
 5. Repeat one fixed angle cold (from a freezer, about -18 °C) and warm (about 50-60 °C), and write down the temperatures. These are starting values: use the valve's real range once propulsion knows it. Pass: within 3°.
+
+**Two extra checks on the servo itself.** Fajita needs the answers, and the servo is already on the bench. Take the servo off any valve and keep hands clear. There's no pass or fail: write down what happens.
+
+6. **How much current does it draw sitting still?** Put the multimeter (10 A range) in series with the servo's + wire. Set the supply to 7.4 V, send the servo to 45°, wait 10 s and note the current. Do it again at 8.4 V, then at 7.4 V while pushing the arm lightly with a stick. *Why:* nine servos may sit powered for up to 6 hours on the launch rail, from a battery they share.
+7. **What does it do with no signal?** Send it to 45°. For each of these, watch the angle for 10 s, push the arm lightly with a stick (does it hold or go loose?) and note the current: (a) signal wire unplugged, (b) held at GND, (c) held at 3.3 V. Then switch servo power off and on with no signal: does it jump? *Why:* this is what a valve does if its board restarts.
 
 ### Tests on the finished board
 
