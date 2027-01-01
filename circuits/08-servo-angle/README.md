@@ -140,7 +140,7 @@ Handled without a part:
 |-|-|-|-|-|
 |U1|LT1761ES5-3.3#TRMPBF|Analog Devices|3.3 V, 100 mA regulator, TSOT-23-5|DigiKey.ie, 19.9 k, €3.94 (28 Dec)|
 |U2|USBLC6-4SC6|ST|4-line ESD array, SOT-23-6|DigiKey, 136 k; RS Ireland, 920 (22 Dec)|
-|D4|TSD12DYFR|TI|TVS diode, 12 V working, SOD-323|Mouser.ie, 9.2 k, €0.52 (28 Dec)|
+|D4|TSD12DYFR|TI|TVS diode, 12 V working, SOD-323. Use the `D_SOD-323_HandSoldering` footprint: the legs end right at the edge of the normal SOD-323 pads|Mouser.ie, 9.2 k, €0.52 (28 Dec)|
 |C1, C2|GCM21BR71E225KA73L|Murata|2.2 µF 25 V X7R 0805|DigiKey.ie, 77.6 k, €0.40 (28 Dec)|
 |C3|GCM188R71H104KA57J|Murata|100 nF 50 V X7R 0603 (as 10-valve-switch)|Mouser.ie, 235 k (20 Dec)|
 |R1–R3|RC0805FR-071KL|Yageo|1 kΩ 1 % 0805, 150 V|DigiKey.ie, 309 k (22 Dec)|

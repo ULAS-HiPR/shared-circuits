@@ -234,7 +234,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Diode_SMD:D_SOD-323"
+			(property "Footprint" "Diode_SMD:D_SOD-323_HandSoldering"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
