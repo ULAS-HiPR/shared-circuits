@@ -172,7 +172,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "BAV199"
+	(symbol "BAS70-04"
 		(pin_numbers
 			(hide yes)
 		)
@@ -195,7 +195,7 @@
 				)
 			)
 		)
-		(property "Value" "BAV199"
+		(property "Value" "BAS70-04"
 			(at 0 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -216,7 +216,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/bav199lt1-d.pdf"
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/bas70-04lt1-d.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -227,7 +227,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual low-leakage diode in series, 70 V, 5 nA max at 25 C, SOT-23"
+		(property "Description" "Dual Schottky diode in series, 70 V, 0.41 V max at 1 mA, 0.1 uA max at 50 V and 25 C, SOT-23"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -238,7 +238,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAV199LT1G"
+		(property "MPN" "BAS70-04LT1G"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -260,7 +260,7 @@
 				)
 			)
 		)
-		(symbol "BAV199_0_1"
+		(symbol "BAS70-04_0_1"
 			(polyline
 				(pts
 					(xy -3.81 1.27) (xy -3.81 -1.27) (xy -1.27 0) (xy -3.81 1.27)
@@ -345,7 +345,7 @@
 				)
 			)
 		)
-		(symbol "BAV199_1_1"
+		(symbol "BAS70-04_1_1"
 			(pin passive line
 				(at -7.62 0 0)
 				(length 2.54)

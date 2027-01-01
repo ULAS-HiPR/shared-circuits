@@ -4,7 +4,7 @@ Powers one pressure transducer and turns its signal into a voltage the MCU can r
 
 Sensor: ifm PT5502, 0–100 bar, 4–20 mA, two wires.
 
-Proposed by Serafina, 26 Dec. Not reviewed yet. Replaces the 12 December draft. The options behind it are in `options.md` (branch `06-pt-research`).
+Proposed by Serafina, 26 Dec. Not reviewed yet. Replaces the 12 December draft. The options behind it are in [options.md](options.md).
 
 ## How it works
 
@@ -24,7 +24,7 @@ The sensor is a valve for current: 4 mA at 0 bar, 20 mA at 100 bar. The same two
 | **U1** AL5809, 30 mA limiter | **Fault:** the + wire shorts to GND. Without U1 it would pull 15 V down for every sensor. Above the sensor's own 21.5 mA limit, so it doesn't affect a good sensor |
 | **R1 + R2** 2 × 75 Ω, 0.1 % | The shunt. **Fault:** the return wire touches 8.4 V. That's 8.4² / 150 = 0.47 W, 0.235 W in each 0.52 W part. No single 150 Ω 0.1 % part that could take it was in stock |
 | **R3** 4.7 k + **C4** 100 nF | 340 Hz filter |
-| **D1** BAV199, with R3 | **Fault:** the return wire goes above 3.3 V. R3 limits the current to about 1 mA and D1 steers it into `+3V3`; the pin sits near 4 V. Chosen for its low leakage (5 nA), which would otherwise look like pressure |
+| **D1** BAS70-04, with R3 | **Fault:** the return wire touches 8.4 V. R3 limits the current to about 1 mA, and D1 steers it into the 3.0 V reference (`VREF_3V0`), so the pin stays near 3.4 V. **An ADC pin's limit is 3.6 V, even on a "5 V tolerant" pin** (ST [AN4899](https://www.st.com/resource/en/application_note/an4899-stm32-microcontroller-gpio-hardware-settings-and-lowpower-consumption-stmicroelectronics.pdf), 5.2.2). D1 leaks a little, which looks like pressure: about 0.04 bar at 85 °C (typical, from its datasheet's Figure 2) |
 | **R4** 100 k + **R5** 20 k, **C3** 100 nF | Measure the + wire (divided by 6) on `PT_SUPPLY`. **Fault:** a starved sensor, see below |
 | **C1**, **C2** 100 nF 50 V | **Fault:** static from the cable. 8 kV from a person is about 0.8 µC, which moves 100 nF by only 8 V. Without C2 it could shift the shunt's value, and that would look like pressure |
 
@@ -61,6 +61,8 @@ Correct both voltages with `VREF_3V0`. Read 1,000 times a second and log it. Act
 
 **Zero check:** read each sensor just before fill, at zero pressure, and subtract what it says. If it's more than **2 bar** from zero, don't subtract it: treat the channel as faulty.
 
+**Chamber check, to catch swapped leads:** once the tank is full and before ignition, the chamber must still read about 0 bar. If it doesn't, don't light. That's the last check: the unplug test (T6) finds swapped leads while the tanks are still empty.
+
 **Warning only:** `PT_SUPPLY` above 2.7 V (16 V) means the boost is running away. The reading is still right, but the boost needs replacing.
 
 ## Connections
@@ -68,7 +70,7 @@ Correct both voltages with `VREF_3V0`. Read 1,000 times a second and log it. Act
 | Label | In / out | What |
 |---|---|---|
 | `+15V_LOOP` | in | From 04-loop-supply |
-| `+3V3` | in | Logic supply, for D1 |
+| `VREF_3V0` | in | 3.0 V from 04-loop-supply, for D1 |
 | `GND` | in | Ground |
 | `PT_P` | out | + wire, to the sensor |
 | `PT_N` | in | Return wire, from the sensor |
@@ -77,7 +79,8 @@ Correct both voltages with `VREF_3V0`. Read 1,000 times a second and log it. Act
 
 ## Per board
 
-* `PER BOARD:` `PT_SIG` and `PT_SUPPLY` on **FT-type** ADC pins, internal pull-ups and pull-downs off. In a fault D1 lets the pin reach about 4 V, which is a TT pin's limit (DS14258 Table 17).
+* `PER BOARD:` `PT_SIG` and `PT_SUPPLY` on ADC pins, internal pull-ups and pull-downs off.
+* `PER BOARD:` **label both ends of every sensor's lead**, the socket on the board and the sensor's body with the same name, for example CHAMBER or TANK. Swapped leads both read fine, and the tank's 32 bar is over the 17 bar that releases the clamps.
 * `PER BOARD:` ADC pins: two per sensor, plus one for `VREF_3V0`. That's 7 on Fajita and 5 on an e-reg.
 * `PER BOARD:` the connector goes on the board's main sheet (as in 07-tc). Keyed, shrouded, locking, with a contact count no other harness connector on that board uses. The sensor's own plug is M12.
 * `PER BOARD:` run each sensor's two wires as their own twisted pair, away from servo power.
@@ -97,7 +100,7 @@ Stock read on 26 Dec unless dated. DK = DigiKey.ie, M = Mouser.ie.
 | Ref | Part | Maker | Value | Stock |
 |---|---|---|---|---|
 | U1 | AL5809-30QP1-7 | Diodes Inc. | 30 mA ±5 % limiter, PowerDI123 | DK 1,725 |
-| D1 | BAV199LT1G | onsemi | Low-leakage dual diode, SOT-23 | M 9,815 |
+| D1 | BAS70-04LT1G | onsemi | Dual Schottky diode, SOT-23 | DK lists it, with the same part from Vishay, ST and Diotec as substitutes (1 Jan, counts varied by page: check before ordering) |
 | R1, R2 | TNPW120675R0BEEA | Vishay | 75 Ω 0.1 % 25 ppm 1206, 0.52 W | DK 8,056 |
 | R3 | RC0805FR-074K7L | Yageo | 4.7 kΩ 1 % 0805 | DK 680,780 |
 | R4 | RC0805FR-07100KL | Yageo | 100 kΩ 1 % 0805 | DK 376 k (22 Dec) |
@@ -106,7 +109,7 @@ Stock read on 26 Dec unless dated. DK = DigiKey.ie, M = Mouser.ie.
 
 Every placed symbol carries `MPN` and `Manufacturer`. Symbols: KiCad's `Device` library, plus `lib/hipr-pt.kicad_sym` for U1 and D1. Footprints: KiCad standard, except U1.
 
-Datasheets: PT5502 ([2023, French](https://docs.rs-online.com/aa2f/A700000015275299.pdf), [2016, English](https://static.mercateo.com/f9/ad2a47bdb38d422d92162af0181f7569/pdf/ifmpt5502_en.pdf)), [AL5809](https://www.farnell.com/datasheets/2040081.pdf), [BAV199](https://www.onsemi.com/pdf/datasheet/bav199lt1-d.pdf), [STM32H563 (DS14258)](https://www.st.com/resource/en/datasheet/stm32h563mi.pdf).
+Datasheets: PT5502 ([2023, French](https://docs.rs-online.com/aa2f/A700000015275299.pdf), [2016, English](https://static.mercateo.com/f9/ad2a47bdb38d422d92162af0181f7569/pdf/ifmpt5502_en.pdf)), [AL5809](https://www.farnell.com/datasheets/2040081.pdf), [BAS70-04](https://www.onsemi.com/pdf/datasheet/bas70-04lt1-d.pdf), [STM32H563 (DS14258)](https://www.st.com/resource/en/datasheet/stm32h563mi.pdf).
 
 ## ERC
 
@@ -120,8 +123,9 @@ Opened on its own, this sheet gives ERC messages that go away once a board place
 |---|---|---|---|
 | B1 | **Real sensor, before ordering.** One PT5502 on a 15 V bench supply, 150 Ω in the return wire, multimeter, no pressure. Then lower the supply slowly to 5 V | Once | 0.58–0.62 V at 15 V. Write down the switch-on current, and what it reads below 11 V |
 | T1 | **Function.** Power off: measure `PT_N` to GND. Power on, one channel at a time: unplugged, then 560 Ω (0.5 W) in place of the sensor, then + to GND through a multimeter on its mA range for a few seconds | Every board | 150 Ω within the meter's accuracy. Unplugged: 0 mA, flagged. 560 Ω: + wire at least 12.0 V, ADC within 20 mV of a multimeter, other channels stay at 0 mA. Shorted: 28–32 mA (U1 fitted backwards probably wouldn't limit) |
-| T2 | **Faults.** 1 minute each: + to GND, + to return, return to GND, 8.4 V on +, 8.4 V on return | First board | Each is flagged, other channels move less than 2.4 mV (see the note in 04 if not), T1 passes afterwards |
+| T2 | **Faults.** 1 minute each: + to GND, + to return, return to GND, 8.4 V on +, 8.4 V on return | **MUST, first board** | With 8.4 V on return, `PT_SIG` stays below 3.6 V and above 3.15 V. Each is flagged, other channels move less than 2.4 mV (see the note in 04 if not), T1 passes afterwards |
 | T5 | **Real pressure.** Against a gauge at 0 bar and one working pressure, with propulsion | Every sensor | Within ±1.3 bar, plus the gauge's own error |
+| T6 | **Swapped leads.** Unplug one sensor at the sensor end | **MUST**, in the workshop and on the pad before filling, after any lead is connected | The matching name, and only that one, shows a broken wire |
 
 T2: U1 pushes about 30 mA back into the 8.4 V supply, and a bench supply can't absorb that. Put 220 Ω (1 W) across it and set its limit to 150 mA.
 

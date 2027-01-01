@@ -478,7 +478,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "hipr-pt:BAV199"
+		(symbol "hipr-pt:BAS70-04"
 			(pin_numbers
 				(hide yes)
 			)
@@ -501,7 +501,7 @@
 					)
 				)
 			)
-			(property "Value" "BAV199"
+			(property "Value" "BAS70-04"
 				(at 0 2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -522,7 +522,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/bav199lt1-d.pdf"
+			(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/bas70-04lt1-d.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -533,7 +533,7 @@
 					)
 				)
 			)
-			(property "Description" "Dual low-leakage diode in series, 70 V, 5 nA max at 25 C, SOT-23"
+			(property "Description" "Dual Schottky diode in series, 70 V, 0.41 V max at 1 mA, 0.1 uA max at 50 V and 25 C, SOT-23"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -544,7 +544,7 @@
 					)
 				)
 			)
-			(property "MPN" "BAV199LT1G"
+			(property "MPN" "BAS70-04LT1G"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -566,7 +566,7 @@
 					)
 				)
 			)
-			(symbol "BAV199_0_1"
+			(symbol "BAS70-04_0_1"
 				(polyline
 					(pts
 						(xy -3.81 1.27) (xy -3.81 -1.27) (xy -1.27 0) (xy -3.81 1.27)
@@ -651,7 +651,7 @@
 					)
 				)
 			)
-			(symbol "BAV199_1_1"
+			(symbol "BAS70-04_1_1"
 				(pin passive line
 					(at -7.62 0 0)
 					(length 2.54)
@@ -2316,7 +2316,7 @@
 		)
 	)
 	(symbol
-		(lib_id "hipr-pt:BAV199")
+		(lib_id "hipr-pt:BAS70-04")
 		(at 81.28 137.16 180)
 		(unit 1)
 		(body_style 1)
@@ -2337,7 +2337,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BAV199"
+		(property "Value" "BAS70-04"
 			(at 74.93 143.51 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2359,7 +2359,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/bav199lt1-d.pdf"
+		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/bas70-04lt1-d.pdf"
 			(at 81.28 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2370,7 +2370,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual low-leakage diode in series, 70 V, 5 nA max at 25 C, SOT-23"
+		(property "Description" "Dual Schottky diode in series, 70 V, 0.41 V max at 1 mA, 0.1 uA max at 50 V and 25 C, SOT-23"
 			(at 81.28 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2381,7 +2381,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAV199LT1G"
+		(property "MPN" "BAS70-04LT1G"
 			(at 81.28 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2432,7 +2432,7 @@
 		)
 		(uuid "f6971455-52d0-5829-9b3f-697d14c18f2c")
 	)
-	(hierarchical_label "+3V3"
+	(hierarchical_label "VREF_3V0"
 		(shape input)
 		(at 35.56 137.16 180)
 		(effects
@@ -2465,7 +2465,7 @@
 		)
 		(uuid "b2a11946-3057-5907-a0ef-f6863b7f3b1b")
 	)
-	(text "R3 + C4: 340 Hz filter.\nR3 + D1 protect the pin."
+	(text "R3 + C4: 340 Hz filter.\nR3 + D1 hold the pin\nbelow 3.6 V in a fault."
 		(exclude_from_sim no)
 		(at 62.23 166.37 0)
 		(effects
@@ -2509,7 +2509,7 @@
 		)
 		(uuid "fc130f39-1215-56ed-a8f5-e6f3d865cbaf")
 	)
-	(text "Pressure in bar = PT_SIG / 0.024 V - 25\n\nA reading counts only if:\n- PT_SUPPLY is above 1.92 V, and\n- PT_SIG is 0.54 to 3.15 V\n  (3.6 to 21 mA), and\n- 0.2 s have passed since power-on\n  and since the last failed check\n(full list in the README)\n\nPER BOARD: PT_SIG and PT_SUPPLY on\nFT-type ADC pins, internal pulls off.\n\nPER BOARD: one of this sheet per\nsensor. +15V_LOOP and +3V3 shared.\n\nLayout: C1 and C2 at the connector,\nC3 and C4 at the MCU pins. R2's\nground end straight to the plane.\nAt least 10 x 10 mm of copper with vias\non U1: 0.5 W while a cable is shorted."
+	(text "Pressure in bar = PT_SIG / 0.024 V - 25\n\nA reading counts only if:\n- PT_SUPPLY is above 1.92 V, and\n- PT_SIG is 0.54 to 3.15 V\n  (3.6 to 21 mA), and\n- 0.2 s have passed since power-on\n  and since the last failed check\n(full list in the README)\n\nPER BOARD: PT_SIG and PT_SUPPLY on\nADC pins, internal pulls off.\n\nPER BOARD: one of this sheet per\nsensor. +15V_LOOP and VREF_3V0 shared.\n\nLayout: C1 and C2 at the connector,\nC3 and C4 at the MCU pins. R2's\nground end straight to the plane.\nAt least 10 x 10 mm of copper with vias\non U1: 0.5 W while a cable is shorted."
 		(exclude_from_sim no)
 		(at 231.14 43.18 0)
 		(effects

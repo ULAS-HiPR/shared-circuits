@@ -2,7 +2,7 @@
 
 Makes 15 V from the 2S pack for every pressure transducer (PT) on the board, and a 3.0 V reference for the ADC. **One per board.** Goes with [06-pt](../06-pt), which is one per sensor. Used on Fajita and the e-regs.
 
-Proposed by Serafina, 26 Dec. Not reviewed yet. The options behind it are in `06-pt/options.md` (branch `06-pt-research`).
+Proposed by Serafina, 26 Dec. Not reviewed yet. The options behind it are in [options.md](../06-pt/options.md).
 
 Number 04 was free: it was the servo rail, deleted on 14 December (D-14Dec.5).
 
@@ -22,12 +22,12 @@ Vout = 1.229 V × (1 + 113 k / 10 k) = **15.1 V** (14.5 to 15.7 V with every tol
 
 | Part | Why |
 |---|---|
-| **U1** TPS61170 | The boost chip. Takes up to 18 V in (damaged above 20 V), so the spike when a pack is plugged in, typically up to about 2 × 8.4 = 16.8 V, doesn't kill it. The LM27313 stops at 14 V. CTRL is tied to VIN: always on |
+| **U1** TPS61170 | The boost chip. Takes up to 18 V in (damaged above 20 V), which leaves room for what's left of the plug-in spike once [02-power-in](../02-power-in) has limited it. The LM27313 stops at 14 V. CTRL is tied to VIN: always on |
 | **L1** 10 µH, **D1** MBR140SF | The coil and diode of the boost |
 | **C1**, **C2** 4.7 µF 50 V | Input and output capacitors. 50 V because a ceramic loses capacitance as its voltage nears its rating |
 | **R1** 113 k, **R2** 10 k | Set 15.1 V |
 | **R3** 10 k, **C3** 680 pF | Stop the boost over-correcting and oscillating. TI's values. Phase margin by hand calculation: 52° to 71°, depending on the input voltage and how much capacitance C2 loses at 15 V (45° or more is the usual rule of thumb). T3 checks it |
-| **F1** 0.5 A slow fuse | **Fault:** the boost fails short. Without F1 the 20 A fuse at the pack would open and the valves would lose power too |
+| **F1** 0.5 A slow fuse | **Fault:** the boost fails short. Without F1 the electronics fuse at the pack would open, and the whole board would lose power |
 | **D2** SMAJ16A | **Fault:** R1 or its joint breaks, U1 sees 0 V and pushes the output up without limit. D2 clamps the rail (sensors survive 32 V), then F1 should blow. Its rating is known, but U1 limits the current to about 1 A, twice F1's rating, where F1 takes 1 to 120 s. D2 may fail first; TVS diodes usually fail short, which then blows F1 quickly. Not tested |
 | **U2** LM4040 3.0 V, **R4** 1 k, **C4** 100 nF | The ADC reference, its feed resistor (about 0.3 mA; U2 needs 67 µA) and its capacitor |
 
@@ -39,16 +39,17 @@ Vout = 1.229 V × (1 + 113 k / 10 k) = **15.1 V** (14.5 to 15.7 V with every tol
 
 | Label | In / out | What |
 |---|---|---|
-| `+V2S` | in | The board's 2S feed, 6.0–8.4 V |
+| `+V2S` | in | The board's electronics input, 6.0–8.4 V. Not the servo wire |
 | `+3V3` | in | Logic supply, for the reference |
 | `GND` | in | Ground |
 | `+15V_LOOP` | out | 15 V, to every 06-pt on the board |
-| `VREF_3V0` | out | 3.0 V, to one ADC pin |
+| `VREF_3V0` | out | 3.0 V, to one ADC pin and to every 06-pt on the board |
 
 ## Per board
 
+* `PER BOARD:` connect `+V2S` to the electronics input, which comes from before the valve power key ([Fajita D-30Dec.1](https://github.com/ULAS-HiPR/fajita/blob/main/interfaces/valve-power-disconnect.md)). We still need the pressures when the key is out, because that's when people are near the tanks.
 * `PER BOARD:` `+V2S` **must stay below 18 V**, also when the pack is plugged in or a servo stops suddenly. It must also never be reversed. Both are requirements on [02-power-in](../02-power-in).
-* `PER BOARD:` `VREF_3V0` goes to one ADC pin.
+* `PER BOARD:` `VREF_3V0` goes to one ADC pin, and to the `VREF_3V0` label of every 06-pt. In a fault each sensor can push about 1 mA into it. U2 can take 15 mA.
 * **Up to 3 sensors** with F1 at 0.5 A. See below for more.
 
 **Layout**
@@ -108,6 +109,7 @@ T1 and T2 are in [06-pt](../06-pt), because they need both sheets.
 |---|---|---|---|
 | B2 | **Servo noise, before ordering.** `options.md` section 7: a ready-made boost module set to 15 V, resistors as sensors, a servo stalled on the same supply for 2 s | Once | Reading stays within ±2.4 mV (0.1 bar) |
 | T3 | **Boost.** At 6.0 V and 8.4 V in, scope on `+15V_LOOP`, connect and disconnect 560 Ω (0.5 W) from a PT + wire to its return. Repeat with the other two + wires shorted to GND (full load), then with the scope on `PT_P` | First board | `+15V_LOOP` stays 14.5–15.7 V. Both settle within a couple of wobbles |
+| T7 | **Runaway boost.** On a spare board, with 560 Ω (0.5 W) resistors as sensors: take R1 off and switch on, with a scope on `+15V_LOOP`. Stay clear of D2, which may get very hot | Once, **MUST if there's a spare board** | `+15V_LOOP` stays below 32 V, the sensors' limit, and F1 blows without anything burning |
 | T4 | **Servo noise.** B2 again, on the real board | First board | Within ±2.4 mV |
 
 **If B2 or T4 fails,** repeat it with a real PT5502 before changing the design. Resistors are the harsher test: they turn supply movement into signal (11 mV on the + wire is enough to fail), while a real sensor holds its current steady. A pass counts.
@@ -117,9 +119,3 @@ T1 and T2 are in [06-pt](../06-pt), because they need both sheets.
 * One boost for all the board's sensors: if it dies, they all go invalid together.
 * TPS61170 instead of the LM27313 that `options.md` suggested, for its higher input limit.
 * No linear regulator after the boost. B2 and T4 check that.
-
-## Still open
-
-| Question | Who |
-|---|---|
-| Does `02-power-in` keep `+V2S` below 18 V? | Whoever takes 02-power-in |
