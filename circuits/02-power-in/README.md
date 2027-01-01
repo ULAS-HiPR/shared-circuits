@@ -2,6 +2,11 @@
 
 Power in from the 2S actuator pack: PROP on Fajita, ACT on Salsa. Used on Fajita, the e-regs and Salsa.
 
+**PROP and ACT** are Ogma2's names for the actuator battery's two feeds: PROP (propulsion) goes to Fajita, and ACT
+(actuators) goes to Salsa.
+
+**Nothing is drawn yet.** This page is the starting point for whoever draws the circuit: what it has to do, and what we know so far.
+
 **Who needs this page:** whoever draws this circuit, and whoever makes the battery leads (requirement 2).
 
 ## Requirements
@@ -18,25 +23,14 @@ What the other circuits need from this one. The design has to meet these.
 
 ### The plug-in spike
 
-The battery's wires act like a small coil (inductance), so once current is flowing in them it doesn't stop at once. When the battery is plugged in, current rushes into the board's empty ceramic capacitors. When they reach 8.4 V it's still flowing, so the voltage shoots past. Ceramic capacitors also lose capacitance as their voltage rises, so it goes higher still: [Linear's AN88](https://www.analog.com/media/en/technical-documentation/application-notes/an88f.pdf) measured 57 V from a 24 V supply, 2.4 times as much. For a full pack that's about 20 V.
+The battery's wires act like a small coil (inductance), so once current is flowing in them it doesn't stop at once. When the battery is plugged in, current rushes into the board's empty ceramic capacitors. When they reach 8.4 V it's still flowing, so the voltage shoots past. Ceramic capacitors also lose capacitance as their voltage rises (DC bias effect), so the same current pushes the voltage up faster and it goes higher still: [Linear's AN88](https://www.analog.com/media/en/technical-documentation/application-notes/an88f.pdf) measured 57 V from a 24 V supply, 2.4 times as much. For a full pack that's about 20 V.
 
 | Part | Why |
 |---|---|
 | **A 100 µF aluminium electrolytic capacitor, 25 V or more, across `+V2S` and GND**, after the reverse protection | It soaks up the extra current, and its own resistance (about 0.6 Ω) turns the ringing into heat. Calculated peak with it: about 8 to 12 V, against 13 to 25 V without (wires of 1 to 2.5 m and a 5 to 22 µF ceramic, assumed). Churro does the same |
-| **Pads for a TVS, left empty unless the test below fails** | A TVS is a diode that conducts when the voltage gets too high. It has to stand off at least 8.4 V and clamp below 18 V: an SMBJ10A does 10 V and 17 V |
+| **Pads for a TVS, left empty unless [test 1](#how-well-know-it-works) fails** | A TVS is a diode that conducts when the voltage gets too high. It has to stand off at least 8.4 V and clamp below 18 V: an SMBJ10A does 10 V and 17 V |
 
-The capacitor's resistance rises in the cold, which makes it work less well, so check its datasheet at the coldest temperature the board will see.
-
-### How to check 1 and 2
-
-**Important, first board:**
-
-1. Put a scope on `+V2S` and plug a full pack in ten times, through the real length of wire. The peak stays below 18 V. If it doesn't, fit the TVS and test again.
-2. Stop a loaded servo suddenly. On an e-reg, use a vent, because the vents run from `+V2S`. The peak stays below 18 V.
-3. Connect a current-limited bench supply backwards to the `+V2S` input. Nothing reaches `+V2S`.
-4. Try to push the servo plug in the wrong way round. It doesn't go in.
-
-Whoever draws the servo input also checks what spikes the servos can stand.
+**In the cold** the capacitor's resistance rises, typically up to 3 times at -40 °C, so it damps less. The calculated peak is then about 12 V on thin wire and 16 V on 12 AWG: still below 18 V, but check the chosen part's datasheet.
 
 ## Starting points
 
@@ -62,11 +56,7 @@ Proposed on 1 December, not decided yet; changed for 2S on 14 December.
 ## Per board
 
 - Salsa: its two RCS solenoids need a coil that runs at 6–8.4 V, or a boost on Salsa (D-14Dec.5).
-<<<<<<< HEAD
-- Fajita and the e-regs: two inputs, see requirement 3. The servo wire is shared by all their valve servos and fused at the pack (25 A slow, proposed), so the 20 A on PROP above is out of date for them. Details: Fajita's [valve power disconnect](https://github.com/ULAS-HiPR/fajita/blob/main/interfaces/valve-power-disconnect.md) page.
-=======
 - Fajita and the e-regs: two inputs, see requirement 3. The servo wire is shared by all their valve servos and fused at the pack (25 A slow), so the 20 A on PROP above is out of date for them. The fuse gets bigger if the valves get a stronger servo. Details: Fajita's [valve power disconnect](https://github.com/ULAS-HiPR/fajita/blob/main/interfaces/valve-power-disconnect.md) page.
->>>>>>> d8d45d2 (02: a damping capacitor for the plug-in spike, +V2S_SERVO, and the keyed servo plug)
 
 ## Parts
 
@@ -76,4 +66,14 @@ Proposed on 1 December, not decided yet; changed for 2S on 14 December.
 
 ## How we'll know it works
 
--
+Tests 1 to 3 protect the chips on the board. **Don't connect a servo, a sensor or another board until they pass.**
+
+| # | Test | Priority | Pass |
+|---|---|---|---|
+| 1 | Plug a full pack in ten times through the real length of wire, with a scope on `+V2S` | **MUST, first board** | The peak stays below 18 V. If it doesn't, fit the TVS and test again |
+| 2 | Connect a current-limited bench supply backwards to the `+V2S` input | **MUST, first board** | Nothing reaches `+V2S` |
+| 3 | Try to push the servo plug in the wrong way round | **MUST, first board** | It doesn't go in |
+| 4 | Stop a loaded servo suddenly, with a scope on `+V2S`. On an e-reg, use a vent, because the vents run from `+V2S` | **MUST, first board** | The peak stays below 18 V |
+| 5 | Test 1 again with the board cold, from a freezer | Optional | The peak stays below 18 V |
+
+Whoever draws the servo input also checks what spikes the servos can stand.
