@@ -7,7 +7,7 @@
 From the 1 Dec review, not decided yet; changed for 2S on 14 December (D-14Dec.5), and sized for 1 A on 30 December.
 
 - Input 6.0–8.4 V, from the 2S actuator pack.
-- An e-reg's input may fall to about 5 V, if its two vents move to this feed and both stick on a nearly empty pack (asked in Fajita's pull request 1, not agreed yet; calculated, wire lengths assumed). So the 3.3 V has to hold down to 5 V in.
+- An e-reg's input may fall to about 5 V: its two vents run from this feed (Fajita's D-30Dec.1), and both can stick on a nearly empty pack (calculated, wire lengths assumed). So the 3.3 V has to hold down to 5 V in.
 - Output 3.3 V at 1 A. That leaves room for a faster chip on Salsa, which isn't decided yet: an STM32H743 can take 0.55 A when it's hot, an STM32H563 0.14 A. The rest of Salsa takes about 0.1 A (a guess).
 - So it has to be a switcher: a linear regulator would turn about 3 W into heat on Salsa.
 - One to look at: [AP63203](https://www.diodes.com/part/view/AP63203), 3.8–32 V in, 2 A, fixed 3.3 V. We haven't tried it yet.
