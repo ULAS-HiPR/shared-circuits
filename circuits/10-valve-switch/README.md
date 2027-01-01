@@ -110,7 +110,7 @@ If a CAN plug did go in part-way (inferred from the pinouts; CAN is 1 H, 2 L, 3 
 
 ## Per board
 
-* `PER BOARD:` `+V2S` connects to the board's 2S feed: the electronics input on Fajita (its D-30Dec.1), ACT on Salsa.
+* `PER BOARD:` `+V2S` connects to the board's 2S feed: the electronics input on Fajita and the e-regs (Fajita's D-30Dec.1), ACT on Salsa.
 * `PER BOARD:` J1's footprint. Both options have the same ten contacts and the same pinout; only the direction the cable leaves the board changes.
 
   * Fajita (default): G125-MV11005M2P, vertical (cable leaves straight up). Its footprint is in `lib/`: Burrito's 6-contact CAN footprint (Ogma2 D-9Dec.6) widened to 10 contacts, with the studs 12.80 mm apart and the pin field 5.00 mm long (Harwin DRG-02638, Table 1). No 3D model yet. Pin 1's corner, the 1–5 / 6–10 row numbering and the hole sizes are copied from Burrito's footprint, which was itself inferred from Harwin's text: before ordering, check them against Harwin C125XX or a real part (ideally against Burrito's built J501), and hold a part against a 1:1 print. If the rows were mirrored, VCC and OUT would swap: nothing is damaged, and T1 would catch it.
@@ -133,7 +133,7 @@ Stock checked on Mouser.ie on 20 Dec 2026 (J1 on DigiKey, 24 Dec). Every placed 
 |D1, D2|SBAT54SLT1G|onsemi|Dual Schottky, series, 30 V, SOT-23|Clamp. Same part as 06-pt's clamp, so one BOM line|78 k|
 |J1|G125-MV11005M2P (+ 2 × G125-4500000B nuts)|Harwin|Gecko-SL 2×5 vertical, through-hole, screw-lok|Team flight connector family; 10 contacts so it can't swap with CAN's 6|DigiKey, 906 (24 Dec)|
 
-**Cable side of J1 (harness parts, not on this board).** Two ways to make the lead; which one depends on whether the team has the crimp tool (see Still open). Stock from DigiKey on 24 Dec; recheck when ordering.
+**Cable side of J1 (harness parts, not on this board).** Two ways to make the lead; **we'll buy the leads ready made, way B** (Seán, 30 December). Stock from DigiKey on 24 Dec; recheck when ordering.
 
 |Way|Part|Maker|What|Stock|
 |-|-|-|-|-|
@@ -204,4 +204,4 @@ A person touching the connector can put a kV-level spike on a signal line. The p
 |-|-|
 |Magnet and bracket on each valve|Propulsion, with Serafina|
 |Whether a 6-contact Gecko plug can be pushed part-way into J1's 10-contact shroud (try one by hand)|Serafina|
-|Cable side of J1: part numbers found (Parts, way A or B). Left: ask Seán whether the team has a Z125-900 Gecko crimp tool (yes → way A; no → way B), ask the harness owner the wire gauge (way A) and lead length (way B), and confirm on Harwin's "Gecko-SL Mating Profiles" catalogue page that G125-2241096F1 mates with G125-MV11005M2P|Serafina, with Seán and the harness owner|
+|Cable side of J1: part numbers found (Parts, way A or B). Left: ask the harness owner the lead length, and confirm on Harwin's "Gecko-SL Mating Profiles" catalogue page that G125-2241096F1's housing mates with G125-MV11005M2P|Serafina, with Seán and the harness owner|
