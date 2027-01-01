@@ -15,6 +15,8 @@ Proposed on 1 December. The connector is decided (Ogma2's [D-30Dec.3](https://gi
 - 500 kbit/s Classical CAN on every link.
 - Burrito's TXU0304 and TPS2553 only if the transceiver's supply is switched.
 
+Added on 30 December, from Seán: two test pads, one on CAN H and one on CAN L, on the tracks themselves, between the transceiver and the connector. They're on this sheet so that every CAN port brings its own pair. The footprint is `TP_Pad_1.0mm`, in [09-test-points](../09-test-points), which every board copies too. Type H and L in their Values and it prints them.
+
 Reference: Burrito's [05-can](https://github.com/ULAS-HiPR/ogma2/blob/main/hardware/burrito/05-can.kicad_sch) sheet.
 
 ## Connections
