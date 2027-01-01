@@ -4,10 +4,15 @@
 
 ## Starting points
 
-From the 1 Dec review, not decided yet; changed for 2S on 14 December (D-14Dec.5).
+From the 1 Dec review, not decided yet; changed for 2S on 14 December (D-14Dec.5), and sized for 1 A on 30 December.
 
 - Input 6.0–8.4 V, from the 2S actuator pack.
-- The 1 Dec candidates were picked for the 6S feed: a switcher rated 60 V or more, then an LDO, from Churro's list: LMR36506 (3–65 V in, 0.6 A) or LM5164 (6–100 V in, 1 A). Inferred, not checked: the LM5164's 6 V minimum sits at the bottom of the 2S range.
+- An e-reg's input may fall to about 5 V: its two vents run from this feed (Fajita's D-30Dec.1), and both can stick on a nearly empty pack (calculated, wire lengths assumed). So the 3.3 V has to hold down to 5 V in.
+- Output 3.3 V at 1 A. That leaves room for a faster chip on Salsa, which isn't decided yet: an STM32H743 can take 0.55 A when it's hot, an STM32H563 0.14 A. The rest of Salsa takes about 0.1 A (a guess).
+- So it has to be a switcher: a linear regulator would turn about 3 W into heat on Salsa.
+- One to look at: [AP63203](https://www.diodes.com/part/view/AP63203), 3.8–32 V in, 2 A, fixed 3.3 V. We haven't tried it yet.
+- The 1 December idea had an LDO after the switcher. The AP63203 goes straight to 3.3 V, so there's no room for one. Whether we need it is open: the MCU's ADC measures against this 3.3 V, so look at the ripple on the first board.
+- Don't use the two we picked on 1 December for the 6S feed. LMR36506 stops at 0.6 A. LM5164 needs at least 6 V in, and the pack goes down to 6.0 V before the wires take their share.
 - Burrito's TPSM63603 was ruled out because the 6S feed reached 45.4 V. That reason is gone at 2S; whether it is now a candidate is open.
 
 ## Connections
