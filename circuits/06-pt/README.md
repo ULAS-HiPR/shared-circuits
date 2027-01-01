@@ -47,6 +47,33 @@ If the + wire touches 8.4 V, or the boost dies, the sensor gets less than the 8 
 | **Damp or damaged cable leaks from + to return** | Adds a little: 100 kΩ reads about 0.75 bar high | Only by the zero check below |
 | **Two sensors' return wires touch** | Both read the average | **Not caught in use: accepted.** Give each sensor its own cable. T1 catches a wiring mistake |
 
+## The connector
+
+**Proposed, for Seán to decide.** Molex Micro-Fit 3.0, 3-way, single row: 43650-0315 on the board. The sensor's own plug is M12.
+
+| Contact | Wire |
+|---|---|
+| 1 | `PT_P`, the + wire |
+| 2 | Empty, so the two wires aren't next to each other |
+| 3 | `PT_N`, the return wire |
+
+| Part | Number |
+|---|---|
+| Board header, vertical, through-hole | 43650-0315. KiCad footprint `Molex_Micro-Fit_3.0_43650-0315_1x03_P3.00mm_Vertical` |
+| Cable housing | 43645-0300, with 43030-series crimps |
+| Ready-made lead, for the bench | 214751-1031, 150 mm |
+
+| Option | Why not |
+|---|---|
+| Micro-Fit, 2-way | The same plug as Burrito's on/off loop |
+| Nano-Fit, 2-way | The same plug as Burrito's battery lead |
+| Gecko, 16-way (6, 10 and 12 are taken) | The strongest lock, but 16 contacts for 2 wires |
+| M12 on the board | Screws down, but big, and about €29 each |
+
+* **The downside:** it latches, it doesn't screw down. Molex tests it for random vibration (PS-43650), but not at our rocket's levels.
+* **For the harness:** wiring beside the nitrous tank needs PTFE insulation (EuRoC LV-0500), so the flight leads are crimped with PTFE wire.
+* Every pressure sensor has the same plug, so leads can still be swapped. The labels and the unplug test (T6) cover that.
+
 ## Firmware: when does a reading count?
 
 All of these:
@@ -82,7 +109,7 @@ Correct both voltages with `VREF_3V0`. Read 1,000 times a second and log it. Act
 * `PER BOARD:` `PT_SIG` and `PT_SUPPLY` on ADC pins, internal pull-ups and pull-downs off.
 * `PER BOARD:` **label both ends of every sensor's lead**, the socket on the board and the sensor's body with the same name, for example CHAMBER or TANK. Swapped leads both read fine, and the tank's 32 bar is over the 17 bar that releases the clamps.
 * `PER BOARD:` ADC pins: two per sensor, plus one for `VREF_3V0`. That's 7 on Fajita and 5 on an e-reg.
-* `PER BOARD:` the connector goes on the board's main sheet (as in 07-tc). Keyed, shrouded, locking, with a contact count no other harness connector on that board uses. The sensor's own plug is M12.
+* `PER BOARD:` the connector goes on the board's main sheet (as in 07-tc), one per sensor. **Use the same one on every board: see [The connector](#the-connector).** No other harness connector on the board may be a 3-way single-row Micro-Fit.
 * `PER BOARD:` run each sensor's two wires as their own twisted pair, away from servo power.
 
 **Layout:** C1 and C2 at the connector, C3 and C4 at the MCU pins. R2's ground end straight to the ground plane. At least 10 × 10 mm of copper with vias on U1: it takes about 0.5 W while a cable is shorted. Its 0.68 W rating assumes that much copper, at 25 °C. In 60 °C air it would reach about 134 °C, over the recommended 125 °C but under the 175 °C maximum.
@@ -126,6 +153,7 @@ Opened on its own, this sheet gives ERC messages that go away once a board place
 | T2 | **Faults.** 1 minute each: + to GND, + to return, return to GND, 8.4 V on +, 8.4 V on return | **MUST, first board** | With 8.4 V on return, `PT_SIG` stays below 3.6 V and above 3.15 V. Each is flagged, other channels move less than 2.4 mV (see the note in 04 if not), T1 passes afterwards |
 | T5 | **Real pressure.** Against a gauge at 0 bar and one working pressure, with propulsion | Every sensor | Within ±1.3 bar, plus the gauge's own error |
 | T6 | **Swapped leads.** Unplug one sensor at the sensor end | **MUST**, in the workshop and on the pad before filling, after any lead is connected | The matching name, and only that one, shows a broken wire |
+| T8 | **Plug fit.** By hand, try the sensor's plug in every other socket on the board, and every other plug in the sensor's socket | First board | None goes in |
 
 T2: U1 pushes about 30 mA back into the 8.4 V supply, and a bench supply can't absorb that. Put 220 Ω (1 W) across it and set its limit to 150 mA.
 
@@ -141,5 +169,5 @@ Not covered by U1's datasheet: 100 nF on its output (T3 checks it), and its outp
 
 | Question | Who |
 |---|---|
-| Which connector, and how many contacts? | Each board's owner |
+| Is the 3-way Micro-Fit the [connector](#the-connector) for every PT, and does the team have its crimp tool? | Seán |
 | How fast does the chamber fill? Only changes how often firmware decides, not this circuit | James |
