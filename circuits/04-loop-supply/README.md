@@ -2,7 +2,7 @@
 
 Makes 15 V from the 2S pack for every pressure transducer (PT) on the board, and a 3.0 V reference for the ADC. **One per board.** Goes with [06-pt](../06-pt), which is one per sensor. Used on Fajita and the e-regs.
 
-Proposed by Serafina, 26 Dec. Not reviewed yet. The options behind it are in [options.md](../06-pt/options.md).
+Proposed by Serafina, 26 Dec. Reviewed by Seán, 2 Jan. The options behind it are in [options.md](../06-pt/options.md).
 
 Number 04 was free: it was the servo rail, deleted on 14 December (D-14Dec.5).
 

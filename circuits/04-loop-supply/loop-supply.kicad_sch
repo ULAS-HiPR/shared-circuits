@@ -9,7 +9,7 @@
 		(date "2026-12-26")
 		(rev "DRAFT")
 		(company "UL HiPR")
-		(comment 1 "Proposed by Serafina, not reviewed yet")
+		(comment 1 "Proposed by Serafina, reviewed by Seán on 2 January 2027")
 	)
 	(lib_symbols
 		(symbol "Device:C"
