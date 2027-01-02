@@ -205,7 +205,9 @@ What the e-reg does when a check fails is for the e-reg's owner to decide.
 
 ### B0: try the sensor on the bench first
 
-**What it is:** a quick trial of the sensor chip on its own, before we order the sensor PCB.
+**What it is:** a quick trial of the sensor chip on its own, before we order the sensor PCB, and five checks on the servo itself.
+
+**If some parts haven't arrived:** steps 1 to 5 need the sensor and the servo. Steps 6 to 10 need only the servo, its supply, a multimeter and the STM32 board.
 
 **Why:** some things aren't in the datasheets, such as how much the servo's motor disturbs the reading and whether a lost magnet is noticed. It's cheaper to find out with one chip on an adapter board than with a finished PCB.
 
@@ -216,8 +218,8 @@ What the e-reg does when a check fails is for the e-reg's owner to decide.
 |Sensor end|One TLE5012B E5000 on an SO-8 adapter board, 100 nF across its supply pins, 3 × 1 kΩ in series with clock, chip select and data|
 |Board end|An STM32H5 board, 3 × 1 kΩ in series, 2 × 10 kΩ pull-ups on chip select and data, and a small test program that prints the readings on a laptop|
 |Between them|3 m of cable|
-|Moving parts|The real magnet, the servo with its own bench supply (its GND joined to the STM32 board's), a stand to hold the sensor, spacers for gaps of 2, 3 and 4 mm, a solid stop for the stall test, and a protractor or indexed jig (a plate with holes at known angles)|
-|Measuring|A logic analyser, a multimeter with a 10 A range (step 6), and for step 5 a freezer, a gentle heat source and a thermocouple|
+|Moving parts|The real magnet, the servo with its own bench supply (8.4 V, and **able to give 10 A**; its GND joined to the STM32 board's), a stand to hold the sensor, spacers for gaps of 2, 3 and 4 mm, a solid stop for the stall test, and a protractor or indexed jig (a plate with holes at known angles)|
+|Measuring|A logic analyser, a multimeter with a 10 A range (steps 6 and 8), a second one for the servo's voltage (step 8), calipers and a wire gauge (step 10), and for step 5 a freezer, a gentle heat source and a thermocouple|
 
 **What to do:**
 
@@ -227,10 +229,16 @@ What the e-reg does when a check fails is for the e-reg's owner to decide.
 4. Short the data wire to GND and to 3.3 V, on the cable side of the 1 kΩ resistors, then unplug it. Do the same with chip select shorted to GND. Pass: every read rejected.
 5. Repeat one fixed angle cold (from a freezer, about -18 °C) and warm (about 50-60 °C), and write down the temperatures. These are starting values: use the valve's real range once propulsion knows it. Pass: within 3°.
 
-**Two extra checks on the servo itself.** Fajita needs the answers, and the servo is already on the bench. Take the servo off any valve and keep hands clear. There's no pass or fail: write down what happens.
+**Five checks on the servo itself.** Fajita and the e-regs need the answers, and the servo is already on the bench. Take the servo off any valve and keep hands clear. Steps 6, 7 and 10 have no pass or fail: write down what happens.
 
 6. **How much current does it draw sitting still?** Put the multimeter (10 A range) in series with the servo's + wire. Set the supply to 7.4 V, send the servo to 45°, wait 10 s and note the current. Do it again at 8.4 V, then at 7.4 V while pushing the arm lightly with a stick. *Why:* nine servos may sit powered for up to 6 hours on the launch rail, from a battery they share.
 7. **What does it do with no signal?** Send it to 45°. For each of these, watch the angle for 10 s, push the arm lightly with a stick (does it hold or go loose?) and note the current: (a) signal wire unplugged, (b) held at GND, (c) held at 3.3 V. Then switch servo power off and on with no signal: does it jump? *Why:* this is what a valve does if its board restarts.
+
+Steps 8 to 10 are tests A to C of the servo output circuit, [11-servo-out](https://github.com/ULAS-HiPR/shared-circuits/pull/9).
+
+8. **How much current does it draw when it's stuck?** Set the supply to 8.4 V and its current limit to 10 A. Put the multimeter (10 A range) in series with the servo's + wire, and the second one across the servo's + and GND. Drive the arm against the solid stop **for 2 s at most**, and read the current and the voltage at the servo. Let it cool for a minute, then do it twice more. **Pass: 4.8 A or less.** If the supply reaches its limit or the servo gets much less than 8.4 V, the reading is too low and doesn't count. *Why:* each servo has an electronic fuse, set to let a stuck servo through. Above 4.8 A, R1 on circuit 11 has to change: tell Seán.
+9. **Does it still follow with 1 kΩ in its signal wire?** Put a 1 kΩ resistor in series with the signal wire, send 3.3 V pulses, and move it to a few angles. **Pass: it follows as before.** *Why:* circuit 11 has that resistor, to protect the MCU if 8.4 V touches the signal wire.
+10. **What is its lead like?** Write down the wire size (AWG), the thickness over the insulation in mm, and the order and colours of the three wires. *Why:* the plug's crimps only take insulation up to 1.85 mm, and the wires have to go in the right order.
 
 ### Tests on the finished board
 
