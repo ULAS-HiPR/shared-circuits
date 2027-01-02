@@ -1,0 +1,161 @@
+(footprint "D_SOD-123_onsemi_498"
+	(version 20241229)
+	(generator "hipr_script")
+	(layer "F.Cu")
+	(descr "onsemi SOD-123-2 (case 498, SOD-123FL), MBR140SF. Pads from the Recommended Mounting Footprint: two 1.25 x 1.22 mm, 4.20 mm overall. Pin 1 = cathode = stripe.")
+	(attr smd)
+	(property "Reference" "REF**"
+		(at 0 -2.07 0)
+		(layer "F.SilkS")
+		(uuid "0fbb7dbc-2240-572d-8cef-29410b816611")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "D_SOD-123_onsemi_498"
+		(at 0 2.07 0)
+		(layer "F.Fab")
+		(uuid "8563d83d-acf2-56ca-a53d-e4b9d4ed652c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -2.35 -1.07)
+		(end 2.35 -1.07)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "3cc49d21-805f-5ef6-83ce-e183493dd89e")
+	)
+	(fp_line
+		(start 2.35 -1.07)
+		(end 2.35 1.07)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "b889c832-3863-5883-8827-49570c1c6b8c")
+	)
+	(fp_line
+		(start 2.35 1.07)
+		(end -2.35 1.07)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "7bce3dfe-3a00-5fbe-a644-eabc7eec1c1a")
+	)
+	(fp_line
+		(start -2.35 1.07)
+		(end -2.35 -1.07)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "b20aff7b-0354-5ae6-ac68-6b20b21d0cb0")
+	)
+	(fp_line
+		(start -1.35 -0.825)
+		(end 1.35 -0.825)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ce27128b-4264-5c43-a6d6-55a44c4fa839")
+	)
+	(fp_line
+		(start 1.35 -0.825)
+		(end 1.35 0.825)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "e0f7b9b8-20c0-50d9-83df-3e40f0775ce9")
+	)
+	(fp_line
+		(start 1.35 0.825)
+		(end -1.35 0.825)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "57ce88fd-125a-5ae2-8192-4eabcb3ea47c")
+	)
+	(fp_line
+		(start -1.35 0.825)
+		(end -1.35 -0.825)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3679e59e-605a-5e06-824c-46ba87810a2b")
+	)
+	(fp_line
+		(start -2.3 -0.93)
+		(end 1.65 -0.93)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4fe1e59f-e86d-5f43-8b88-2cd9257320f9")
+	)
+	(fp_line
+		(start -2.3 0.93)
+		(end 1.65 0.93)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "fd904fe6-0f04-55d1-bb19-bfa363b025fc")
+	)
+	(fp_line
+		(start -2.3 -0.93)
+		(end -2.3 0.93)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "7f8953df-5926-5bf0-b193-2b0f1459d264")
+	)
+	(fp_line
+		(start -0.8 -0.825)
+		(end -0.8 0.825)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9d4864fb-f55e-5d70-888b-1687f9981bc4")
+	)
+	(pad "1" smd rect
+		(at -1.475 0)
+		(size 1.25 1.22)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "5f5f969a-8ba0-54cf-8cb8-22e9304d772c")
+	)
+	(pad "2" smd rect
+		(at 1.475 0)
+		(size 1.25 1.22)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "20191746-464f-5ed1-b042-b2cca6a13de5")
+	)
+)

@@ -11,6 +11,7 @@ Who has which circuit, and the parts proposed for it, are on the Notion page: [S
 | [01-mcu](circuits/01-mcu) | The STM32 and what it needs to run |
 | [02-power-in](circuits/02-power-in) | Power in from the 2S actuator pack |
 | [03-3v3](circuits/03-3v3) | 2S to 3.3 V for the logic |
+| [04-loop-supply](circuits/04-loop-supply) | 15 V for the pressure transducers, and the ADC reference |
 | [05-can](circuits/05-can) | CAN transceiver, protection and connector |
 | [06-pt](circuits/06-pt) | Reading a pressure transducer |
 | [07-tc](circuits/07-tc) | Reading a thermocouple |
@@ -19,7 +20,7 @@ Who has which circuit, and the parts proposed for it, are on the Notion page: [S
 | [10-valve-switch](circuits/10-valve-switch) | Whether an on/off valve is fully open or closed |
 | [11-servo-out](circuits/11-servo-out) | Power, protection and signal for one servo |
 
-There is no 04: the servo rail was deleted on 14 December (D-14Dec.5).
+04 used to be the servo rail, deleted on 14 December (D-14Dec.5). The number now belongs to the loop supply.
 
 ## Power since 14 December
 
